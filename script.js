@@ -48,6 +48,22 @@
 
   applyAlbum2PreviewMode();
   const order = window.JAHNTELLA_TRACK_ORDER || ["fun-dipp", "pink-lips", "bite-lip", "gloss", "your-girl", "embrace-me", "we-come-together", "play-with-me", "carnival", "made-of-light", "candy-wrapper", "playground", "milk-shake", "tonight", "sweet-dreams", "we-are-1", "boots-smile-attitude", "midnight-rodeo", "redline", "smoke-show", "chasing-me", "coming-down", "you-and-me", "come-here-come-close", "touch", "pull-me-in", "strip", "what-you-do-to-me", "exist", "escape", "pink-petals", "obsessed-with-me", "kiss-me-like-a-secret", "pretty-little-problem", "cant-look-away", "knock-your-boots-off", "snap-me", "hold-my-hand-to-heaven", "read-my-lips", "viral-spiral", "hotter-in-person", "show-me-something-real"];
+  // Complete the radio order using the actual released catalog. Older lists
+  // included only the last Synergy single, leaving earlier new singles outside
+  // continuous play. Keep the established album order and append missing songs
+  // by album/track number without duplicating entries.
+  const extraTracks = window.JAHNTELLA_EXTRA_TRACKS || [];
+  const eraRank = {Sweet:0, Shine:1, Sparkle:2, Siren:3, Surge:4, Synergy:5};
+  const completedOrder = [
+    ...new Set([
+      ...order.filter(key => !extraTracks.some(track => track.key === key && ['Surge','Synergy'].includes(track.era))),
+      ...extraTracks.filter(track => ['Surge','Synergy'].includes(track.era))
+        .sort((a,b) => eraRank[a.era]-eraRank[b.era] || (Number(a.number)||0)-(Number(b.number)||0))
+        .map(track => track.key),
+      ...extraTracks.map(track => track.key)
+    ])
+  ];
+  order.splice(0,order.length,...completedOrder);
   const tracks = {
     "fun-dipp": {
       audio: document.getElementById("audioFunDipp"),
@@ -789,6 +805,11 @@
         if (playlistPosition+1<songs.length) {
           playlistPosition++;
           selectTrack(songs[playlistPosition],true,{fromPlaylist:true,fresh:true});
+        } else if (songs.length) {
+          // Keep a chosen mood or Sweetie playlist playing rather than going
+          // silent when its final song finishes. Manual Stop Playlist still exits.
+          playlistPosition=0;
+          selectTrack(songs[0],true,{fromPlaylist:true,fresh:true});
         } else {
           activePlaylist=null;playlistPosition=-1;playlistStatus();setPlaying(false);
         }
@@ -796,8 +817,8 @@
       }
       // Ordinary listening retains the original six-era continuous sequence.
       const position = order.indexOf(currentKey);
-      // Songs previewing an upcoming era play on demand; they do not
-      // silently jump into the six-era continuous radio after ending.
+      // Standalone preview tracks not in the radio catalog play on demand.
+      // Every released Surge and Synergy track is now included in order.
       if(position === -1){setPlaying(false);return;}
       const nextKey = order[(position + 1) % order.length];
       if (nextKey && tracks[nextKey]?.audio) selectTrack(nextKey, true, {fresh:true});
