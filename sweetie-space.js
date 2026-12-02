@@ -100,8 +100,8 @@
       b.setAttribute('aria-label',(active?'Remove ':'Save ')+(trackMap.get(b.dataset.ssHeart)?.title||'song')+(active?' from favorites':' to favorites'));
     });
   }
-  function addCardHearts(){
-    document.querySelectorAll('[data-card]').forEach(card=>{
+  function addCardHearts(scope=document){
+    scope.querySelectorAll('[data-card]').forEach(card=>{
       const k=card.dataset.card;
       if(!valid(k)||card.querySelector('[data-ss-heart]'))return;
       const b=el('button','ss-card-heart');
@@ -275,6 +275,11 @@
       save();message('Created '+name+'! Open All Songs to add tracks.');render();
     });
     addCardHearts();render();
+    // Shine replaces its initial previews with song cards after the player is ready.
+    const shineGrid=document.querySelector('#shineEraSneakPeek .exp66-shine-videos');
+    if(shineGrid){
+      new MutationObserver(()=>addCardHearts(shineGrid)).observe(shineGrid,{childList:true});
+    }
     window.addEventListener('jahntella:trackchange',updateNowHeart);
     if(!available)message('Local storage is unavailable here; favorites may not persist.');
     if(location.hash==='#mySweetieSpace')root.scrollIntoView({block:'start'});
