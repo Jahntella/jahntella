@@ -1,15 +1,6 @@
 (() => {
-  // Set this meta tag to the site's public GA4 measurement ID to enable reporting.
-  const id = document.querySelector('meta[name="jahntella-ga4"]')?.content.trim() || '';
-  if (!/^G-[A-Z0-9]+$/.test(id)) return;
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.append(tag);
-  gtag('js', new Date());
-  gtag('config', id, {allow_google_signals: false, allow_ad_personalization_signals: false});
+  const gtag = window.gtag;
+  if (typeof gtag !== 'function') return;
 
   // Only count forward playback on the current music track. Seeking adds no time.
   let current;
@@ -32,7 +23,7 @@
     current.seconds += Math.min(elapsed, advanced / audio.playbackRate);
     if (current.seconds < 10) return;
     current.counted = true;
-    gtag('event', 'song_play', {song_key: key, seconds_listened: 10});
+    gtag('event', 'song_play', {send_to: 'G-4JS7ZF0WVM', song_key: key, seconds_listened: 10});
   }, true);
   document.addEventListener('seeking', event => {
     if (current?.audio === event.target) {
