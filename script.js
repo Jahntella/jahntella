@@ -529,6 +529,7 @@
       Object.keys(tracks).filter(key => !order.includes(key) && tracks[key]?.audio)
     ).map(key => ({key, title:tracks[key].title, artwork:tracks[key].artwork, era:tracks[key].era || ''})),
     getCurrentKey: () => currentKey,
+    getCurrentAudio: () => currentTrack()?.audio,
     playTrack: key => {
       if (!tracks[key]?.audio) return false;
       selectTrack(key,true,{fresh:true}); return true;
