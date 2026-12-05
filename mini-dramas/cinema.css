@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top right,#471525,transparent 560px),var(--bg);color:var(--ink);font:1.06rem/1.55 system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.2em}
-a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+a:focus-visible,button:focus-visible,video:focus-visible,.film-player:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
 .top{border-bottom:1px solid #633343;display:flex;align-items:center;justify-content:space-between;gap:.6rem 2rem;padding:1rem max(5vw,1rem);flex-wrap:wrap}
 .top nav{display:flex;gap:1.25rem;flex-wrap:wrap}
 .top a{display:inline-flex;align-items:center;min-height:44px}
@@ -16,7 +16,7 @@ h2{font-size:1.65rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.25rem}
 .single{max-width:430px}
 .film{border:1px solid #754457;border-radius:1rem;overflow:hidden;background:var(--panel)}
-video{display:block;width:100%;aspect-ratio:9/16;background:#0e080b;object-fit:contain}
+video,.film-player{display:block;width:100%;aspect-ratio:9/16;background:#0e080b;object-fit:contain}
 .copy{padding:1rem}
 .copy .era{color:var(--rose);margin:0;font-size:.92rem}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
@@ -24,3 +24,5 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#0e080b;object-fit:c
 .actions a{display:inline-flex;align-items:center}
 .share-status:empty{display:none}
 footer{padding:2rem max(5vw,1rem);font-size:.92rem}
+
+.film-player{border:0;height:auto}
