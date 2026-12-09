@@ -36,7 +36,6 @@ function setProduct() {
   byId('price').textContent = item.price;
   byId('product-detail').textContent = isSweeties ? 'The Sweeties wordmark in your era color.' : item.detail;
   byId('design-field').hidden = isSweeties;
-  byId('lifestyle').hidden = isSweeties;
   byId('mockup').dataset.collection = collection;
   byId('mockup').dataset.product = id;
   byId('garment').src = 'media/' + id + '.webp';
@@ -45,14 +44,18 @@ function setProduct() {
   byId('fit').disabled = item.fits.length === 0;
   byId('fit').replaceChildren(...item.fits.map((fit) => new Option(fit)));
   byId('size').replaceChildren(...item.sizes.map((size) => new Option(size)));
+  setDesign();
 }
 function setDesign() {
   const [id, name, color] = eras.find(([key]) => key === form.elements.era.value);
   byId('era-name').textContent = name;
   byId('mockup').style.setProperty('--ink', color);
   byId('mockup').dataset.design = form.elements.design.value;
-  byId('lifestyle').src = 'media/' + id + '.webp';
-  byId('lifestyle').alt = 'Jahntella wearing the ' + name + ' tee';
+  const photo = byId('lifestyle');
+  const isTee = byId('product').value === 'tee';
+  photo.hidden = collection !== 'flirt' || form.elements.design.value !== 'Original';
+  photo.src = 'media/' + (isTee ? 'tee-' : 'hoodie-cap-') + id + '.webp';
+  photo.alt = 'Jahntella wearing the ' + name + ' Flirt Responsibly ' + (isTee ? 'tee' : 'hoodie and curved-bill cap');
 }
 byId('product-picks').querySelectorAll('button').forEach((button) => {
   button.addEventListener('click', () => {
@@ -72,4 +75,3 @@ form.elements.design.forEach((input) => input.addEventListener('change', setDesi
 form.elements.era.forEach((input) => input.addEventListener('change', setDesign));
 form.addEventListener('submit', (event) => event.preventDefault());
 setProduct();
-setDesign();
