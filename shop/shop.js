@@ -7,21 +7,13 @@ const eras = [
   ['synergy', 'Synergy Ruby', '#ac163a'],
 ];
 const products = {
-  tee: { name: 'Tee', detail: 'White cotton crewneck with the retro two-line print.', fits: ['Fitted', 'Relaxed unisex'], sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'] },
-  hoodie: { name: 'Hoodie', detail: 'Black pullover with the Flirt Responsibly print.', fits: ['Relaxed unisex'], sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'] },
-  hat: { name: 'Hat', detail: 'Black adjustable cap with the Flirt Responsibly front mark.', fits: [], sizes: ['Adjustable'] },
+  tee: { name: 'Tee', price: '$24.99 USD', detail: 'White cotton crewneck with the retro two-line print.', fits: ['Fitted', 'Relaxed unisex'], sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'] },
+  hoodie: { name: 'Hoodie', price: '$59.99 USD', detail: 'Black pullover with the Flirt Responsibly print.', fits: ['Relaxed unisex'], sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'] },
+  hat: { name: 'Hat', price: '$34.99 USD', detail: 'Black adjustable cap with the Flirt Responsibly front mark.', fits: [], sizes: ['Adjustable'] },
 };
 const byId = (id) => document.getElementById(id);
 const form = byId('product-form');
-const bagDialog = byId('bag');
-const storageKey = 'jahntella-sweet-shop-bag-v1';
-let bag = [];
-try {
-  const stored = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(stored)) bag = stored.filter((item) => typeof item === 'string');
-} catch {
-  // A blocked or invalid browser store leaves an empty bag.
-}
+let collection = 'flirt';
 eras.forEach(([id, name, color], index) => {
   const label = document.createElement('label');
   const input = document.createElement('input');
@@ -39,8 +31,13 @@ eras.forEach(([id, name, color], index) => {
 function setProduct() {
   const id = byId('product').value;
   const item = products[id];
-  byId('product-title').textContent = 'Flirt Responsibly ' + item.name;
-  byId('product-detail').textContent = item.detail;
+  const isSweeties = collection === 'sweeties';
+  byId('product-title').textContent = (isSweeties ? 'Sweeties' : 'Flirt Responsibly') + ' ' + item.name;
+  byId('price').textContent = item.price;
+  byId('product-detail').textContent = isSweeties ? 'The Sweeties wordmark in your era color.' : item.detail;
+  byId('design-field').hidden = isSweeties;
+  byId('lifestyle').hidden = isSweeties;
+  byId('mockup').dataset.collection = collection;
   byId('mockup').dataset.product = id;
   byId('garment').src = 'media/' + id + '.webp';
   byId('garment').alt = item.name + ' mockup';
@@ -57,52 +54,22 @@ function setDesign() {
   byId('lifestyle').src = 'media/' + id + '.webp';
   byId('lifestyle').alt = 'Jahntella wearing the ' + name + ' tee';
 }
-function renderBag() {
-  byId('count').textContent = String(bag.length);
-  const list = byId('bag-items');
-  list.replaceChildren();
-  if (!bag.length) {
-    const empty = document.createElement('li');
-    empty.textContent = 'Your bag is empty.';
-    list.append(empty);
-  }
-  bag.forEach((item, index) => {
-    const row = document.createElement('li');
-    const name = document.createElement('span');
-    const remove = document.createElement('button');
-    name.textContent = item;
-    remove.textContent = 'Remove';
-    remove.type = 'button';
-    remove.className = 'outline';
-    remove.addEventListener('click', () => {
-      bag.splice(index, 1);
-      saveBag();
-      const next = list.querySelectorAll('button');
-      (next[Math.min(index, next.length - 1)] || bagDialog.querySelector('button')).focus();
-    });
-    row.append(name, remove);
-    list.append(row);
+byId('product-picks').querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    byId('product').value = button.dataset.product;
+    byId('product-picks').querySelectorAll('button').forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
+    setProduct();
   });
-}
-function saveBag() {
-  try { localStorage.setItem(storageKey, JSON.stringify(bag)); } catch {
-    // The bag still works for the current page when storage is disabled.
-  }
-  renderBag();
-}
-byId('product').addEventListener('change', setProduct);
+});
+byId('collections').querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    collection = button.dataset.collection;
+    byId('collections').querySelectorAll('button').forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
+    setProduct();
+  });
+});
 form.elements.design.forEach((input) => input.addEventListener('change', setDesign));
 form.elements.era.forEach((input) => input.addEventListener('change', setDesign));
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const formData = new FormData(form);
-  const name = products[formData.get('product')].name;
-  const era = eras.find(([id]) => id === formData.get('era'))[1];
-  bag.push(['Flirt Responsibly ' + name, era, formData.get('design'), formData.get('fit'), formData.get('size')].filter(Boolean).join(' · '));
-  saveBag();
-  byId('notice').textContent = 'Added to your bag.';
-});
-byId('open-bag').addEventListener('click', () => bagDialog.showModal());
+form.addEventListener('submit', (event) => event.preventDefault());
 setProduct();
 setDesign();
-renderBag();

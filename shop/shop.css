@@ -7,3 +7,19 @@
 .mockup[data-product=hat] .print{top:35%;left:35%;width:30%;height:21%}
 
 .preview-note{font-size:.82rem;color:#692348;margin-bottom:.65rem}
+[hidden]{display:none!important}
+.coming{border:1px solid #e2aac9;border-radius:100px;padding:.45rem .75rem;white-space:nowrap}
+.collections{margin-bottom:1rem}
+.collections button,.product-picks button{font:inherit;color:inherit;background:white;border:1px solid #ba98af;padding:.65rem .9rem;border-radius:.5rem}
+.collections button[aria-pressed=true],.product-picks button[aria-pressed=true]{border-color:#85104b;background:#f9d8e7}
+.product-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1.4rem}
+.product-picks button span,.product-picks strong{display:block}
+.product-picks strong{color:#85104b}
+.accent{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat}
+.mockup[data-design="Cherry Whip"] .accent{background-image:url(media/cherry-whip.webp)}
+.mockup[data-design="Crown"] .accent{background-image:url(media/crown.webp)}
+.mockup[data-design="Lip Print"] .accent{background-image:url(media/lip-print.webp)}
+.mockup[data-collection="sweeties"] .ink{mask-image:url(media/sweeties.webp)}
+.mockup[data-collection="sweeties"] .accent{display:none}
+.product-preview:has(.lifestyle[hidden]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:390px){.brand{letter-spacing:.1em}.coming{font-size:.8rem}.product-picks button{padding:.6rem .2rem}}
