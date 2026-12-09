@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shop the Flirt Responsibly collection from Jahntella’s World of Sweet. Choose your era color and your favorite design.">
+<title>The Sweet Shop · Jahntella</title>
+<link rel="stylesheet" href="shop.css">
+<script src="shop.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">JAHNTELLA</a><a href="#collection" class="skip-shop">Collection</a><button id="open-bag" class="outline" type="button">Bag <span id="count">0</span></button></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">WORLD OF SWEET</p><h1>The Sweet Shop</h1><p>Flirt Responsibly in your era color.</p><a class="button" href="#collection">Shop the collection</a></div>
+<img src="media/sweet.webp" width="900" height="1125" alt="Jahntella in the pink Flirt Responsibly tee at a soda fountain" fetchpriority="high">
+</section>
+<section class="collection" id="collection">
+<h2>Flirt Responsibly</h2>
+<div class="store-grid">
+<div class="product-preview">
+<div id="mockup" class="mockup" data-product="tee"><img id="garment" src="media/tee.webp" alt="White crewneck tee mockup"><div class="print" aria-hidden="true"><span class="ink"></span></div></div>
+<img id="lifestyle" class="lifestyle" src="media/sweet.webp" alt="Jahntella wearing the Sweet Era tee" width="900" height="1125" loading="lazy">
+</div>
+<form class="options" id="product-form">
+<h3 id="product-title">Flirt Responsibly Tee</h3>
+<p class="preview-note">Collection preview · Product mockups</p>
+<p id="product-detail">White cotton crewneck with the retro two-line print.</p>
+<label for="product">Product</label><select id="product" name="product"><option value="tee">T-shirt</option><option value="hoodie">Hoodie</option><option value="hat">Hat</option></select>
+<fieldset><legend>Design</legend><div class="choices" id="design-options">
+<label><input type="radio" name="design" value="Original" checked><span>Original</span></label>
+<label><input type="radio" name="design" value="Halo"><span>Halo</span></label>
+<label><input type="radio" name="design" value="Mini Horns"><span>Mini Horns</span></label>
+</div></fieldset>
+<fieldset><legend>Era color <span id="era-name">Sweet Pink</span></legend><div class="choices eras" id="eras"></div></fieldset>
+<div class="row"><div id="fit-wrap"><label for="fit">Fit</label><select id="fit" name="fit"></select></div><div><label for="size">Size</label><select id="size" name="size"></select></div></div>
+<button class="button add" type="submit">Add to bag</button>
+<p id="notice" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><a href="/">Jahntella.com</a></footer>
+<dialog id="bag" aria-labelledby="bag-title"><div class="bag-head"><h2 id="bag-title">Your bag</h2><form method="dialog"><button class="outline" type="submit" aria-label="Close bag">Close</button></form></div><ul id="bag-items"></ul><p class="checkout-note">Checkout opens when the collection launches.</p></dialog>
+</body>
+</html>
