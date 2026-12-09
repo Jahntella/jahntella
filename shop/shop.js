@@ -1,0 +1,75 @@
+const eras = [
+  ['sweet', 'Sweet Pink', '#d42371'],
+  ['shine', 'Shine Purple', '#792197'],
+  ['sparkle', 'Sparkle Cyan', '#008ca7'],
+  ['siren', 'Siren Sea Glass', '#298765'],
+  ['surge', 'Surge Tangerine', '#df4a14'],
+  ['synergy', 'Synergy Ruby', '#ac163a'],
+];
+const products = {
+  tee: { name: 'Tee', price: '$24.99 USD', detail: 'White cotton crewneck with the retro two-line print.', fits: ['Fitted', 'Relaxed unisex'], sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'] },
+  hoodie: { name: 'Hoodie', price: '$59.99 USD', detail: 'Black pullover with the Flirt Responsibly print.', fits: ['Relaxed unisex'], sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'] },
+  hat: { name: 'Hat', price: '$34.99 USD', detail: 'Black adjustable cap with the Flirt Responsibly front mark.', fits: [], sizes: ['Adjustable'] },
+};
+const byId = (id) => document.getElementById(id);
+const form = byId('product-form');
+let collection = 'flirt';
+eras.forEach(([id, name, color], index) => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  const swatch = document.createElement('span');
+  input.type = 'radio';
+  input.name = 'era';
+  input.value = id;
+  input.checked = index === 0;
+  input.setAttribute('aria-label', name);
+  label.title = name;
+  swatch.style.setProperty('--swatch', color);
+  label.append(input, swatch);
+  byId('eras').append(label);
+});
+function setProduct() {
+  const id = byId('product').value;
+  const item = products[id];
+  const isSweeties = collection === 'sweeties';
+  byId('product-title').textContent = (isSweeties ? 'Sweeties' : 'Flirt Responsibly') + ' ' + item.name;
+  byId('price').textContent = item.price;
+  byId('product-detail').textContent = isSweeties ? 'The Sweeties wordmark in your era color.' : item.detail;
+  byId('design-field').hidden = isSweeties;
+  byId('lifestyle').hidden = isSweeties;
+  byId('mockup').dataset.collection = collection;
+  byId('mockup').dataset.product = id;
+  byId('garment').src = 'media/' + id + '.webp';
+  byId('garment').alt = item.name + ' mockup';
+  byId('fit-wrap').hidden = item.fits.length === 0;
+  byId('fit').disabled = item.fits.length === 0;
+  byId('fit').replaceChildren(...item.fits.map((fit) => new Option(fit)));
+  byId('size').replaceChildren(...item.sizes.map((size) => new Option(size)));
+}
+function setDesign() {
+  const [id, name, color] = eras.find(([key]) => key === form.elements.era.value);
+  byId('era-name').textContent = name;
+  byId('mockup').style.setProperty('--ink', color);
+  byId('mockup').dataset.design = form.elements.design.value;
+  byId('lifestyle').src = 'media/' + id + '.webp';
+  byId('lifestyle').alt = 'Jahntella wearing the ' + name + ' tee';
+}
+byId('product-picks').querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    byId('product').value = button.dataset.product;
+    byId('product-picks').querySelectorAll('button').forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
+    setProduct();
+  });
+});
+byId('collections').querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => {
+    collection = button.dataset.collection;
+    byId('collections').querySelectorAll('button').forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
+    setProduct();
+  });
+});
+form.elements.design.forEach((input) => input.addEventListener('change', setDesign));
+form.elements.era.forEach((input) => input.addEventListener('change', setDesign));
+form.addEventListener('submit', (event) => event.preventDefault());
+setProduct();
+setDesign();
