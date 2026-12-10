@@ -57,6 +57,9 @@ function setDesign() {
     sweet: 'flirt-responsibly-tee-sweet-pink?variant=68296801812758',
     shine: 'flirt-responsibly-tee-shine-purple?variant=68297842163990',
     sparkle: 'flirt-responsibly-tee-sparkle-cyan?variant=68297912910102',
+    siren: 'flirt-responsibly-tee-siren-sea-glass?variant=68297940730134',
+    surge: 'flirt-responsibly-tee-surge-tangerine?variant=68297944269078',
+    synergy: 'flirt-responsibly-tee-synergy-ruby?variant=68297967698198',
   };
   const productPath = shopifyTees[id];
   const available = collection === 'flirt' && isTee && productPath &&
