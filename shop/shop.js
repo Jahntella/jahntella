@@ -73,6 +73,8 @@ function setDesign() {
   const shopifyHats = {
     sweet: 'flirt-responsibly-hat-sweet-pink',
     shine: 'flirt-responsibly-hat-shine-purple',
+    surge: 'flirt-responsibly-hat-surge-tangerine',
+    synergy: 'flirt-responsibly-hat-synergy-ruby',
   };
   const shopifyProducts = { tee: shopifyTees, hoodie: shopifyHoodies, hat: shopifyHats };
   const productPath = shopifyProducts[productType][id];
