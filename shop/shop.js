@@ -104,11 +104,14 @@ function setDesign() {
     ? 'Choose your available options on Shopify.'
     : 'Product preview · Orders open once this design launches.';
 
-  photo.hidden = !original || (isSweetie && (!isBold || !isTee));
+  photo.hidden = !original || (isSweetie && !isTee);
   if (!photo.hidden) {
-    const photoPrefix = isSweetie ? 'sweetie-tee-photo-' : isTee ? 'tee-' : 'hoodie-cap-';
+    let photoPrefix = isTee ? 'tee-' : 'hoodie-cap-';
+    if (isSweetie) {
+      photoPrefix = isBold ? 'sweetie-tee-photo-' : 'sweetie-original-tee-photo-';
+    }
     photo.src = 'media/' + photoPrefix + id + '.webp' + (!isSweetie && isTee ? '?v=4' : '');
-    photo.alt = 'Jahntella wearing the ' + name + (isBold ? ' Sweetie Bold ' : ' Flirt Responsibly ') + (isTee ? 'tee' : 'hoodie and curved-bill cap');
+    photo.alt = 'Jahntella wearing the ' + name + (isBold ? ' Sweetie Bold ' : isSweetie ? ' Sweetie ' : ' Flirt Responsibly ') + (isTee ? 'tee' : 'hoodie and curved-bill cap');
   }
 }
 byId('product-picks').querySelectorAll('button').forEach((button) => {
