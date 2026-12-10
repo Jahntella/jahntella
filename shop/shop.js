@@ -118,14 +118,26 @@ byId('product-picks').querySelectorAll('button').forEach((button) => {
     setProduct();
   });
 });
-byId('collections').querySelectorAll('button').forEach((button) => {
-  button.addEventListener('click', () => {
-    collection = button.dataset.collection;
-    byId('collections').querySelectorAll('button').forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
-    setProduct();
-  });
-});
+const collectionButtons = [...byId('collections').querySelectorAll('button')];
+function selectCollection(button) {
+  if (collection !== button.dataset.collection) {
+    form.elements.design.value = 'Original';
+  }
+  collection = button.dataset.collection;
+  byId('active-collection').textContent = button.textContent.trim();
+  collectionButtons.forEach((target) => target.setAttribute('aria-pressed', String(target === button)));
+  setProduct();
+}
+function flipCollection(direction) {
+  const index = collectionButtons.findIndex((button) => button.dataset.collection === collection);
+  const next = (index + direction + collectionButtons.length) % collectionButtons.length;
+  selectCollection(collectionButtons[next]);
+}
+collectionButtons.forEach((button) => button.addEventListener('click', () => selectCollection(button)));
+byId('previous-collection').addEventListener('click', () => flipCollection(-1));
+byId('next-collection').addEventListener('click', () => flipCollection(1));
 form.elements.design.forEach((input) => input.addEventListener('change', setDesign));
 form.elements.era.forEach((input) => input.addEventListener('change', setDesign));
 form.addEventListener('submit', (event) => event.preventDefault());
-setProduct();
+const requestedCollection = new URLSearchParams(window.location.search).get('line');
+selectCollection(collectionButtons.find((button) => button.dataset.collection === requestedCollection) || collectionButtons[0]);

@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shop the Flirt Responsibly collection from Jahntella’s World of Sweet. Choose your era color and your favorite design.">
+<meta name="description" content="Shop Flirt Responsibly, Sweetie and Sweetie Bold from Jahntella’s World of Sweet.">
 <title>The Sweet Shop · Jahntella</title>
-<link rel="stylesheet" href="shop.css?v=2">
-<script src="shop.js?v=17" defer></script>
+<link rel="stylesheet" href="shop.css?v=3">
+<script src="shop.js?v=18" defer></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">JAHNTELLA</a><a href="#collection" class="skip-shop">Collection</a><span class="coming">First Drop</span></header>
 <main>
 <section class="hero">
-<div class="hero-copy"><p class="eyebrow">WORLD OF SWEET</p><h1>The Sweet Shop</h1><p>Flirt Responsibly in your era color.</p><a class="button" href="#collection">Preview the collection</a></div>
+<div class="hero-copy"><p class="eyebrow">WORLD OF SWEET</p><h1>The Sweet Shop</h1><p>Find your favorite look in your era color.</p><div class="hero-actions"><a class="button" href="#collection">Shop the collections</a><a class="button bold-link" href="?line=sweetie-bold#collection">Shop Sweetie Bold ↗</a></div></div>
 <img src="media/tee-sweet.webp?v=4" width="900" height="1125" alt="Jahntella in the pink Flirt Responsibly tee at a café counter" fetchpriority="high">
 </section>
 <section class="collection" id="collection">
 <h2>First Drop</h2>
-<div class="choices collections" id="collections" aria-label="Collections">
+<div class="collection-flip" role="group" aria-label="Browse merch collections">
+<button type="button" id="previous-collection" aria-label="Previous collection"><span aria-hidden="true">‹</span></button>
+<div><span class="flip-label">FLIP THROUGH THE COLLECTIONS</span><strong id="active-collection" aria-live="polite">Flirt Responsibly</strong></div>
+<button type="button" id="next-collection" aria-label="Next collection"><span aria-hidden="true">›</span></button>
+</div>
+<div class="choices collections" id="collections" role="group" aria-label="Choose a collection">
 <button type="button" data-collection="flirt" aria-pressed="true">Flirt Responsibly</button>
 <button type="button" data-collection="sweeties" aria-pressed="false">Sweetie</button>
 <button type="button" data-collection="sweetie-bold" aria-pressed="false">Sweetie Bold</button>
