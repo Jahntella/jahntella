@@ -19,7 +19,7 @@
 .mockup[data-design="Cherry Whip"] .accent{background-image:url(media/cherry-whip.webp)}
 .mockup[data-design="Crown"] .accent{background-image:url(media/crown.webp)}
 .mockup[data-design="Lip Print"] .accent{background-image:url(media/lip-print.webp)}
-.mockup[data-collection="sweeties"] .ink{mask-image:url(media/sweeties.webp)}
+.mockup[data-collection="sweeties"] .ink{mask:none;background:var(--sweetie-art) center/contain no-repeat}
 .mockup[data-collection="sweeties"] .accent{display:none}
 .product-preview:has(.lifestyle[hidden]){grid-template-columns:minmax(0,1fr)}
 @media(max-width:390px){.brand{letter-spacing:.1em}.coming{font-size:.8rem}.product-picks button{padding:.6rem .2rem}}
