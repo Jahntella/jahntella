@@ -53,6 +53,14 @@ function setDesign() {
   byId('mockup').dataset.design = form.elements.design.value;
   const photo = byId('lifestyle');
   const isTee = byId('product').value === 'tee';
+  const available = collection === 'flirt' && isTee && id === 'sweet' &&
+    form.elements.design.value === 'Original';
+  byId('shopify-buy').hidden = !available;
+  byId('product-status').textContent = available ? 'Available to order' : 'Coming Soon';
+  byId('checkout-note').textContent = available
+    ? 'Choose your shirt color and size on Shopify.'
+    : 'Product preview · Orders open once this design launches.';
+
   photo.hidden = collection !== 'flirt' || form.elements.design.value !== 'Original';
   photo.src = 'media/' + (isTee ? 'tee-' : 'hoodie-cap-') + id + '.webp' + (isTee ? '?v=4' : '');
   photo.alt = 'Jahntella wearing the ' + name + ' Flirt Responsibly ' + (isTee ? 'tee' : 'hoodie and curved-bill cap');
