@@ -56,6 +56,7 @@ function setDesign() {
   const shopifyTees = {
     sweet: 'flirt-responsibly-tee-sweet-pink?variant=68296801812758',
     shine: 'flirt-responsibly-tee-shine-purple?variant=68297842163990',
+    sparkle: 'flirt-responsibly-tee-sparkle-cyan?variant=68297912910102',
   };
   const productPath = shopifyTees[id];
   const available = collection === 'flirt' && isTee && productPath &&
