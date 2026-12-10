@@ -62,8 +62,15 @@ function setDesign() {
     surge: 'flirt-responsibly-tee-surge-tangerine?variant=68297944269078',
     synergy: 'flirt-responsibly-tee-synergy-ruby?variant=68297967698198',
   };
-  const productPath = isTee ? shopifyTees[id] :
-    (productType === 'hoodie' && id === 'shine' ? 'flirt-responsibly-hoodie-shine-purple' : undefined);
+  const shopifyHoodies = {
+    shine: 'flirt-responsibly-hoodie-shine-purple',
+    sparkle: 'flirt-responsibly-hoodie-sparkle-cyan',
+    siren: 'flirt-responsibly-hoodie-siren-sea-glass',
+    surge: 'flirt-responsibly-hoodie-surge-tangerine',
+    synergy: 'flirt-responsibly-hoodie-synergy-ruby',
+    sweet: 'flirt-responsibly-hoodie-sweet-pink',
+  };
+  const productPath = productType === 'hoodie' ? shopifyHoodies[id] : isTee ? shopifyTees[id] : undefined;
   const available = collection === 'flirt' && productPath &&
     form.elements.design.value === 'Original';
   const buy = byId('shopify-buy');
