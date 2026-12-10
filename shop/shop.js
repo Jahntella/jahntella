@@ -52,7 +52,8 @@ function setDesign() {
   byId('mockup').style.setProperty('--ink', color);
   byId('mockup').dataset.design = form.elements.design.value;
   const photo = byId('lifestyle');
-  const isTee = byId('product').value === 'tee';
+  const productType = byId('product').value;
+  const isTee = productType === 'tee';
   const shopifyTees = {
     sweet: 'flirt-responsibly-tee-sweet-pink?variant=68296801812758',
     shine: 'flirt-responsibly-tee-shine-purple?variant=68297842163990',
@@ -61,18 +62,19 @@ function setDesign() {
     surge: 'flirt-responsibly-tee-surge-tangerine?variant=68297944269078',
     synergy: 'flirt-responsibly-tee-synergy-ruby?variant=68297967698198',
   };
-  const productPath = shopifyTees[id];
-  const available = collection === 'flirt' && isTee && productPath &&
+  const productPath = isTee ? shopifyTees[id] :
+    (productType === 'hoodie' && id === 'shine' ? 'flirt-responsibly-hoodie-shine-purple' : undefined);
+  const available = collection === 'flirt' && productPath &&
     form.elements.design.value === 'Original';
   const buy = byId('shopify-buy');
   buy.hidden = !available;
   if (available) {
     buy.href = 'https://jahntella.myshopify.com/products/' + productPath;
-    buy.textContent = 'Buy ' + name + ' Tee ↗';
+    buy.textContent = 'Buy ' + name + ' ' + products[productType].name + ' ↗';
   }
   byId('product-status').textContent = available ? 'Available to order' : 'Coming Soon';
   byId('checkout-note').textContent = available
-    ? 'Choose your shirt color and size on Shopify.'
+    ? 'Choose your available options on Shopify.'
     : 'Product preview · Orders open once this design launches.';
 
   photo.hidden = collection !== 'flirt' || form.elements.design.value !== 'Original';
