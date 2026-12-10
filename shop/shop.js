@@ -70,7 +70,9 @@ function setDesign() {
     synergy: 'flirt-responsibly-hoodie-synergy-ruby',
     sweet: 'flirt-responsibly-hoodie-sweet-pink',
   };
-  const productPath = productType === 'hoodie' ? shopifyHoodies[id] : isTee ? shopifyTees[id] : undefined;
+  const shopifyHats = { sweet: 'flirt-responsibly-hat-sweet-pink' };
+  const shopifyProducts = { tee: shopifyTees, hoodie: shopifyHoodies, hat: shopifyHats };
+  const productPath = shopifyProducts[productType][id];
   const available = collection === 'flirt' && productPath &&
     form.elements.design.value === 'Original';
   const buy = byId('shopify-buy');
