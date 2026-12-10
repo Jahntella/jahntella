@@ -31,11 +31,12 @@ eras.forEach(([id, name, color], index) => {
 function setProduct() {
   const id = byId('product').value;
   const item = products[id];
-  const isSweetie = collection === 'sweeties';
-  byId('product-title').textContent = (isSweetie ? 'Sweetie' : 'Flirt Responsibly') + ' ' + item.name;
+  const isBold = collection === 'sweetie-bold';
+  const isSweetie = isBold || collection === 'sweeties';
+  byId('product-title').textContent = (isBold ? 'Sweetie Bold' : isSweetie ? 'Sweetie' : 'Flirt Responsibly') + ' ' + item.name;
   byId('price').textContent = item.price;
   byId('product-detail').textContent = isSweetie ? 'The Sweetie wordmark in your era color.' : item.detail;
-  byId('mockup').dataset.collection = collection;
+  byId('mockup').dataset.collection = isSweetie ? 'sweeties' : collection;
   byId('mockup').dataset.product = id;
   byId('garment').src = 'media/' + id + '.webp';
   byId('garment').alt = item.name + ' mockup';
@@ -50,14 +51,15 @@ function setDesign() {
   byId('era-name').textContent = name;
   byId('mockup').style.setProperty('--ink', color);
   const design = form.elements.design.value;
-  const isSweetie = collection === 'sweeties';
+  const isBold = collection === 'sweetie-bold';
+  const isSweetie = isBold || collection === 'sweeties';
   const original = design === 'Original';
   const eraSlug = name.toLowerCase().replaceAll(' ', '-');
   const mockup = byId('mockup');
   mockup.dataset.design = design;
   if (isSweetie) {
     const designSlug = design.toLowerCase().replaceAll(' ', '-');
-    mockup.style.setProperty('--sweetie-art', 'url(media/sweetie-' + eraSlug + '-' + designSlug + '.webp)');
+    mockup.style.setProperty('--sweetie-art', 'url(media/sweetie-' + (isBold ? 'bold-' : '') + eraSlug + '-' + designSlug + '.webp)');
   }
   const photo = byId('lifestyle');
   const productType = byId('product').value;
@@ -88,7 +90,7 @@ function setDesign() {
   };
   const shopifyProducts = { tee: shopifyTees, hoodie: shopifyHoodies, hat: shopifyHats };
   const productPath = isSweetie
-    ? 'sweetie-' + productType + '-' + eraSlug
+    ? 'sweetie-' + (isBold ? 'bold-' : '') + productType + '-' + eraSlug
     : shopifyProducts[productType][id];
   const available = Boolean(productPath && original);
   const buy = byId('shopify-buy');
@@ -102,11 +104,11 @@ function setDesign() {
     ? 'Choose your available options on Shopify.'
     : 'Product preview · Orders open once this design launches.';
 
-  photo.hidden = !original || (isSweetie && !isTee);
+  photo.hidden = !original || (isSweetie && (!isBold || !isTee));
   if (!photo.hidden) {
     const photoPrefix = isSweetie ? 'sweetie-tee-photo-' : isTee ? 'tee-' : 'hoodie-cap-';
     photo.src = 'media/' + photoPrefix + id + '.webp' + (!isSweetie && isTee ? '?v=4' : '');
-    photo.alt = 'Jahntella wearing the ' + name + (isSweetie ? ' Sweetie ' : ' Flirt Responsibly ') + (isTee ? 'tee' : 'hoodie and curved-bill cap');
+    photo.alt = 'Jahntella wearing the ' + name + (isBold ? ' Sweetie Bold ' : ' Flirt Responsibly ') + (isTee ? 'tee' : 'hoodie and curved-bill cap');
   }
 }
 byId('product-picks').querySelectorAll('button').forEach((button) => {
