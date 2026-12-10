@@ -52,10 +52,10 @@ function setDesign() {
   const design = form.elements.design.value;
   const isSweetie = collection === 'sweeties';
   const original = design === 'Original';
+  const eraSlug = name.toLowerCase().replaceAll(' ', '-');
   const mockup = byId('mockup');
   mockup.dataset.design = design;
   if (isSweetie) {
-    const eraSlug = name.toLowerCase().replaceAll(' ', '-');
     const designSlug = design.toLowerCase().replaceAll(' ', '-');
     mockup.style.setProperty('--sweetie-art', 'url(media/sweetie-' + eraSlug + '-' + designSlug + '.webp)');
   }
@@ -87,12 +87,9 @@ function setDesign() {
     synergy: 'flirt-responsibly-hat-synergy-ruby',
   };
   const shopifyProducts = { tee: shopifyTees, hoodie: shopifyHoodies, hat: shopifyHats };
-  const sweetieProducts = {
-    tee: { sweet: 'sweetie-tee-sweet-pink' },
-    hoodie: { sweet: 'sweetie-hoodie-sweet-pink' },
-    hat: { sweet: 'sweetie-hat-sweet-pink', shine: 'sweetie-hat-shine-purple' },
-  };
-  const productPath = isSweetie ? sweetieProducts[productType]?.[id] : shopifyProducts[productType][id];
+  const productPath = isSweetie
+    ? 'sweetie-' + productType + '-' + eraSlug
+    : shopifyProducts[productType][id];
   const available = Boolean(productPath && original);
   const buy = byId('shopify-buy');
   buy.hidden = !available;
