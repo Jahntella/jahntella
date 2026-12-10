@@ -73,6 +73,8 @@ function setDesign() {
   const shopifyHats = {
     sweet: 'flirt-responsibly-hat-sweet-pink',
     shine: 'flirt-responsibly-hat-shine-purple',
+    sparkle: 'flirt-responsibly-hat-sparkle-cyan',
+    siren: 'flirt-responsibly-hat-siren-sea-glass',
     surge: 'flirt-responsibly-hat-surge-tangerine',
     synergy: 'flirt-responsibly-hat-synergy-ruby',
   };
