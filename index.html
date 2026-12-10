@@ -247,7 +247,7 @@ main > #surgeEraAlbum .exp60-shine-shell{
 .jahntella-dedication-dialog p{color:#ffe4eb;font-size:1rem;line-height:1.75;margin:10px auto 18px}
 .jahntella-dedication-dialog .dedication-close{min-height:42px;border-radius:999px;padding:10px 22px;border:1px solid #ffb4cb;background:#8b2348;color:#fff;font-weight:800;cursor:pointer}
 </style>
-  <link rel="stylesheet" href="/jahntella-nav-polish.css?v=1">
+  <link rel="stylesheet" href="/jahntella-nav-polish.css?v=2">
   <link rel="stylesheet" href="/jahntella-radio-repeat.css?v=1">
 </head>
 <body>
@@ -275,9 +275,7 @@ main > #surgeEraAlbum .exp60-shine-shell{
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav id="siteNav" aria-label="Main navigation">
-      <a href="/mini-dramas/" style="border:1px solid #e8bf69">Mini Dramas</a>
       <a href="#sweetieLounge">Music Lounge</a>
-      <a href="/shop/">Sweet Shop</a>
       <a href="#sweetEraAlbum">Six Eras</a>
       <a class="song-battles-nav" href="#sweetieSongBattles">⚡ Song Battles</a>
       <details class="sweetie-playlists-menu" id="sweetiePlaylistsMenu">
@@ -292,15 +290,43 @@ main > #surgeEraAlbum .exp60-shine-shell{
           <button type="button" class="sweetie-playlist-share" data-playlist-share>♡ Share selected playlist</button>
         </div>
       </details>
-      <a href="pink-petals/">🌸 PINK PETALS LIVING EBOOK</a>
       <a href="#gallery">Gallery</a>
       <a href="#sweetiesSpotlight">Spotlight ♡</a>
       <a href="#mySweetieSpace">♡ My Sweetie Space</a>
       <a href="#connect">Connect</a>
       <button type="button" class="jahntella-app-link" id="jahntellaAppOpen" aria-haspopup="dialog" aria-controls="jahntellaAppDialog">♡ Install App</button>
+      <a class="nav-feature nav-feature--dramas" href="/mini-dramas/">Mini Dramas</a>
+      <a class="nav-feature nav-feature--ebook" href="pink-petals/">Pink Petals Ebook</a>
+      <a class="nav-feature nav-feature--shop" id="sweetShopLink" href="/shop/" aria-haspopup="dialog">Sweet Shop</a>
       <!-- Sweetville navigation temporarily hidden until relaunch. -->
     </nav>
   </header>
+
+  <dialog id="sweetShopDialog" class="sweet-shop-dialog" aria-label="The Sweet Shop">
+    <div class="sweet-shop-dialog-bar">
+      <strong>The Sweet Shop</strong>
+      <form method="dialog"><button type="submit" autofocus>Close shop</button></form>
+    </div>
+    <iframe title="The Sweet Shop catalog"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const link = document.getElementById('sweetShopLink');
+      const dialog = document.getElementById('sweetShopDialog');
+      const frame = dialog.querySelector('iframe');
+      dialog.addEventListener('close', () => {
+        (link.getClientRects().length ? link : document.getElementById('navToggle')).focus();
+      });
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey ||
+            typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        if (!frame.hasAttribute('src')) frame.src = link.href;
+        dialog.showModal();
+      });
+    })();
+  </script>
 
   <dialog class="jahntella-app-dialog" id="jahntellaAppDialog" aria-labelledby="jahntellaAppTitle">
     <div class="jahntella-app-dialog-content">

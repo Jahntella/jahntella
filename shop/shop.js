@@ -54,7 +54,7 @@ function setDesign() {
   const photo = byId('lifestyle');
   const isTee = byId('product').value === 'tee';
   photo.hidden = collection !== 'flirt' || form.elements.design.value !== 'Original';
-  photo.src = 'media/' + (isTee ? 'tee-' : 'hoodie-cap-') + id + '.webp';
+  photo.src = 'media/' + (isTee ? 'tee-' : 'hoodie-cap-') + id + '.webp' + (isTee ? '?v=3' : '');
   photo.alt = 'Jahntella wearing the ' + name + ' Flirt Responsibly ' + (isTee ? 'tee' : 'hoodie and curved-bill cap');
 }
 byId('product-picks').querySelectorAll('button').forEach((button) => {
