@@ -53,9 +53,19 @@ function setDesign() {
   byId('mockup').dataset.design = form.elements.design.value;
   const photo = byId('lifestyle');
   const isTee = byId('product').value === 'tee';
-  const available = collection === 'flirt' && isTee && id === 'sweet' &&
+  const shopifyTees = {
+    sweet: 'flirt-responsibly-tee-sweet-pink?variant=68296801812758',
+    shine: 'flirt-responsibly-tee-shine-purple?variant=68297842163990',
+  };
+  const productPath = shopifyTees[id];
+  const available = collection === 'flirt' && isTee && productPath &&
     form.elements.design.value === 'Original';
-  byId('shopify-buy').hidden = !available;
+  const buy = byId('shopify-buy');
+  buy.hidden = !available;
+  if (available) {
+    buy.href = 'https://jahntella.myshopify.com/products/' + productPath;
+    buy.textContent = 'Buy ' + name + ' Tee ↗';
+  }
   byId('product-status').textContent = available ? 'Available to order' : 'Coming Soon';
   byId('checkout-note').textContent = available
     ? 'Choose your shirt color and size on Shopify.'
