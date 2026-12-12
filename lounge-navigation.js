@@ -13,7 +13,7 @@
     const jumps = targets.map((id,i)=>'<a style="--ink:'+colors[i]+'" href="#'+id+'">'+eras[i]+'</a>').join('');
     const shortcuts = document.createElement('div');
     shortcuts.id='eraShortcuts';
-    shortcuts.innerHTML='<div class="jn-links"><a href="#sweetieLounge">Music Lounge</a><a href="#musicMenu">Song Menu</a><a href="#gallery">Cover Gallery</a></div><div class="jn-eras" role="navigation" aria-label="Jump to an era">'+jumps+'</div>';
+    shortcuts.innerHTML='<div class="jn-links"><a href="#sweetieLounge">Music Lounge</a><a href="#musicMenu">Song Menu</a><a href="/creators/">Creator HQ</a><a href="#gallery">Cover Gallery</a></div><div class="jn-eras" role="navigation" aria-label="Jump to an era">'+jumps+'</div>';
     hub.after(battles,shortcuts);
     const gift=byId('christmasChemistryGift');
     if(gift) byId('synergyEraPreview').after(gift);
@@ -28,7 +28,7 @@
     };
     const eraList=dropdown('Six Eras',jumps);
     nav.querySelector('a[href="#sweetEraAlbum"]').replaceWith(eraList);
-    const more=dropdown('More','<a href="#home">Home</a><a href="#musicMenu">Song Menu</a>');
+    const more=dropdown('More','<a href="#home">Home</a><a href="#musicMenu">Song Menu</a><a href="/creators/">Creator HQ</a>');
     nav.append(more);
     for(const el of nav.querySelectorAll(':scope > a:is([href="#gallery"],[href="#sweetiesSpotlight"],[href="#connect"],.nav-feature),:scope > #jahntellaAppOpen')){
       more.lastElementChild.append(el);
@@ -39,11 +39,11 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
     const menu=document.createElement('section');
     menu.id='musicMenu';
-    menu.innerHTML='<h2>The Jahntella Menu</h2><p>What are you in the mood for, Sweetie?</p><div class="jn-links" style="margin-bottom:18px"><a href="/music-lounge/Jahntella-Menu.pdf" download>Download PDF</a><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/49N5q7aQ2NOM68dZwdU9jK">Spotify</a><a target="_blank" rel="noopener" href="https://music.apple.com/us/artist/jahntella/6801612665">Apple Music</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@Jahntella">YouTube</a></div><div class="jn-tools"><input type="search" aria-label="Find a song or mood" placeholder="Search songs or moods"><button type="button" id="jnShare">Share menu</button></div><div role="status" id="jnStatus"></div><div id="jnSongs"></div>';
+    menu.innerHTML='<h2>The Jahntella Menu</h2><p>What are you in the mood for, Sweetie?</p><div class="jn-links" style="margin-bottom:18px"><a href="/creators/">Creator HQ</a><a href="/music-lounge/Jahntella-Menu.pdf" download>Download PDF</a><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/49N5q7aQ2NOM68dZwdU9jK">Spotify</a><a target="_blank" rel="noopener" href="https://music.apple.com/us/artist/jahntella/6801612665">Apple Music</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@Jahntella">YouTube</a></div><div class="jn-tools"><input type="search" aria-label="Find a song or mood" placeholder="Search songs or moods"><button type="button" id="jnShare">Share menu</button></div><div role="status" id="jnStatus"></div><div id="jnSongs"></div>';
     lounge.after(menu);
     const bar=document.createElement('div');
     bar.id='jnReturn';
-    bar.innerHTML='<a href="#home">← Home</a><a href="#sweetieSongBattles">Song Battles</a><a href="#sweetieLounge">Lounge</a><a href="#musicMenu">Song Menu</a><a href="#eraShortcuts">Six Eras</a>';
+    bar.innerHTML='<a href="#home">← Home</a><a href="#sweetieSongBattles">Song Battles</a><a href="#sweetieLounge">Lounge</a><a href="#musicMenu">Song Menu</a><a href="/creators/">Creator HQ</a><a href="#eraShortcuts">Six Eras</a>';
     main.prepend(bar);
     const status=byId('jnStatus');
     byId('jnShare').onclick=async()=>{

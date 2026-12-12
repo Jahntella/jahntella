@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Headquarters | Jahntella</title>
+<meta name="description" content="Find music for your next video. Preview, download and share 10, 30 or 60 seconds of any Jahntella song.">
+<meta property="og:title" content="Creator Headquarters | Jahntella"><meta property="og:image" content="https://jahntella.com/creators/art/14.jpg">
+<link rel="stylesheet" href="hq.css"></head>
+<body><header><a href="/" id="brand">JAHNTELLA</a><a href="/music-lounge/">Music Lounge</a><a href="/menu/">Song Menu</a></header>
+<main>
+<h1>Creator <em>Headquarters</em></h1>
+<p class="lead">Pick a sound for your next video, Sweetie. Preview, save or share a clip.</p>
+<nav id="picks" aria-label="Featured creator playlists"></nav>
+<section id="deck" aria-label="Clip player" hidden>
+<img id="cover" alt="" width="240" height="240">
+<div class="controls">
+<div id="tag"></div><h2 id="title"></h2><p id="tip"></p>
+<div id="lengths" aria-label="Clip length" role="group"><button>10 sec</button><button>30 sec</button><button>60 sec</button></div>
+<div class="transport"><button id="play" aria-label="Play preview">▶︎</button>
+<div class="wave"><canvas id="bars"></canvas><input type="range" id="seek" min="0" max="10" value="0" step=".05" aria-label="Seek in clip"></div><output id="clock"></output></div>
+<div class="buttons"><a id="save" download>Download MP3</a><button id="share">Copy clip link</button><button id="direct">Copy MP3 link</button><button id="words" aria-haspopup="dialog">Lyrics</button></div>
+<audio id="player" preload="none"></audio>
+</div></section>
+<div id="notice" role="status">Loading music…</div>
+<div class="library"><h2 id="heading">All songs</h2><button id="reset">All songs</button><button id="listShare">Copy playlist link</button>
+<input id="search" type="search" placeholder="Search songs or moods" aria-label="Search all songs or moods"><select id="eras" aria-label="Filter songs by era"><option value="">All eras</option></select></div>
+<div id="tracks"></div>
+<footer>Posting a video? Search for Jahntella and the song title in your app’s music library to credit the official sound where available. Tag @jahntella so we can see your work.<br>These previews don’t grant commercial or advertising rights. <a href="/#connect">Contact Jahntella</a> for permissions.</footer>
+</main>
+<dialog id="lyrics"><button id="close">Close</button><h2 id="lt"></h2><div id="lines"></div></dialog>
+<script src="hq.js"></script></body></html>
