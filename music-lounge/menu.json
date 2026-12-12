@@ -1,0 +1,317 @@
+{
+  "fun-dipp": [
+    "Fun Dipp",
+    "assets/fun-dipp-cover.webp",
+    "Sugar rush, extra sass"
+  ],
+  "pink-lips": [
+    "Pink Lips Remix",
+    "assets/pink-lips-remix.webp",
+    "Same candy, pinker kiss"
+  ],
+  "bite-lip": [
+    "Bite Lip",
+    "assets/album/sweet-era-art/bite-lip-cover.png",
+    "A wink with teeth"
+  ],
+  "gloss": [
+    "Gloss",
+    "assets/album/sweet-era-art/gloss-cover.png",
+    "Kisses that leave evidence"
+  ],
+  "your-girl": [
+    "I Want To Be Your Girl",
+    "assets/music-thumbs/i-want-to-be-your-girl.webp",
+    "Crush confession, extra sweet"
+  ],
+  "embrace-me": [
+    "Embrace Me",
+    "assets/music-thumbs/embrace-me.webp",
+    "Hold me through sunrise"
+  ],
+  "we-come-together": [
+    "We Come Together",
+    "assets/album/sweet-era-art/we-come-together-cover.png",
+    "Two hearts, one dance"
+  ],
+  "play-with-me": [
+    "Play With Me",
+    "assets/album/sweet-era-art/play-with-me-cover.png",
+    "Press start for trouble"
+  ],
+  "carnival": [
+    "Carnival",
+    "assets/album/sweet-era-art/carnival-cover.png",
+    "Butterflies on the Ferris wheel"
+  ],
+  "made-of-light": [
+    "Made of Light",
+    "assets/album/sweet-era-art/made-of-light-cover.png",
+    "Born to glow"
+  ],
+  "candy-wrapper": [
+    "Candy Wrapper",
+    "assets/album/sweet-era-art/candy-wrapper-cover.png",
+    "Unwrap a little mischief"
+  ],
+  "playground": [
+    "Playground",
+    "assets/album/sweet-era-art/playground-cover.png",
+    "Recess for grown-ups"
+  ],
+  "milk-shake": [
+    "Milk Shake",
+    "assets/album/sweet-era-art/milk-shake-cover.png",
+    "Hips on full swirl"
+  ],
+  "tonight": [
+    "Tonight",
+    "assets/album/sweet-era-art/tonight-cover.png",
+    "Moonlight, no curfew"
+  ],
+  "sweet-dreams": [
+    "Sweet Dreams",
+    "assets/album2/JSweetDreamsNEW.png",
+    "Wide awake in neon"
+  ],
+  "we-are-1": [
+    "We Are 1",
+    "assets/album2/JWeAre1NEW.png",
+    "One beat for two"
+  ],
+  "boots-smile-attitude": [
+    "Boots, Smile & Attitude",
+    "assets/album2/JBoots,Smile,AttitudeNEW.png",
+    "Line dance with me"
+  ],
+  "midnight-rodeo": [
+    "Midnight Rodeo",
+    "assets/album2/JMidnightRodeoNEW.png",
+    "Saddle up after dark"
+  ],
+  "redline": [
+    "Redline",
+    "assets/album2/JRedlineNEW.png",
+    "Full throttle till sunrise"
+  ],
+  "smoke-show": [
+    "Smoke Show",
+    "assets/album2/JSmokeShowNEW.png",
+    "One entrance, instant sparks"
+  ],
+  "chasing-me": [
+    "Chasing Me",
+    "assets/album2/JChasingMeNEW.png",
+    "Catch me if you can"
+  ],
+  "coming-down": [
+    "Coming Down",
+    "assets/album2/JComingDownNEW.png",
+    "Lights off a little longer"
+  ],
+  "you-and-me": [
+    "You and Me",
+    "assets/album2/JYouandMENEW.png",
+    "Galaxy ride for two"
+  ],
+  "come-here-come-close": [
+    "Come Here Come Close",
+    "assets/album3/JComeHereComeCloseNEW.png",
+    "A whispered invitation"
+  ],
+  "touch": [
+    "Touch",
+    "assets/album3/JTouchNEW.png",
+    "Slow hands, soft sparks"
+  ],
+  "pull-me-in": [
+    "Pull Me In",
+    "assets/album3/JPullMeIn.png",
+    "Magnetic midnight chemistry"
+  ],
+  "strip": [
+    "Strip",
+    "assets/album3/JStripNEW.png",
+    "One layer at a time"
+  ],
+  "what-you-do-to-me": [
+    "What You Do to Me",
+    "assets/album3/JWhatYouDoToMe.png",
+    "Butterflies working overtime"
+  ],
+  "exist": [
+    "Exist",
+    "assets/album3/JExistNEW.png",
+    "Here on my terms"
+  ],
+  "escape": [
+    "Escape",
+    "assets/album3/JEscape.png",
+    "Getaway for two"
+  ],
+  "pink-petals": [
+    "Pink Petals",
+    "assets/album3/JPinkPetalsNEW.png",
+    "A date with yourself"
+  ],
+  "obsessed-with-me": [
+    "Obsessed with Me",
+    "assets/album4/obsessed-with-me-cover.webp",
+    "Living rent-free on repeat"
+  ],
+  "kiss-me-like-a-secret": [
+    "Kiss Me Like A Secret",
+    "assets/album4/kiss-me-like-a-secret-cover.webp",
+    "Kisses under cover"
+  ],
+  "pretty-little-problem": [
+    "Pretty Little Problem",
+    "assets/album4/pretty-little-problem-cover.webp",
+    "Your favorite bad idea"
+  ],
+  "cant-look-away": [
+    "Can't Look Away",
+    "assets/album4/cant-look-away-cover.webp",
+    "Eye contact, game over"
+  ],
+  "knock-your-boots-off": [
+    "Knock Your Boots Off",
+    "assets/album4/knock-your-boots-off-cover.webp",
+    "Country heat, boots optional"
+  ],
+  "snap-me": [
+    "Snap Me",
+    "assets/album4/snap-me-cover.webp",
+    "Send a little temptation"
+  ],
+  "hold-my-hand-to-heaven": [
+    "Hold My Hand To Heaven",
+    "assets/album4/hold-my-hand-to-heaven-cover.webp",
+    "Stargazing, fingers intertwined"
+  ],
+  "read-my-lips": [
+    "Read My Lips",
+    "assets/album4/read-my-lips-cover.webp",
+    "Fluent in flirting"
+  ],
+  "viral-spiral": [
+    "Viral Spiral",
+    "assets/album4/viral-spiral-cover.webp",
+    "One scroll too deep"
+  ],
+  "hotter-in-person": [
+    "Hotter in Person",
+    "assets/album4/hotter-in-person-cover.webp",
+    "Better off your screen"
+  ],
+  "show-me-something-real": [
+    "Show Me Something Real",
+    "assets/album4/show-me-something-real-cover.webp",
+    "Less talk, more heart"
+  ],
+  "tik-tok": [
+    "Tick Tock",
+    "assets/album5/tick-tock-cover.webp",
+    "Countdown to the bass"
+  ],
+  "doll-face": [
+    "Doll Face",
+    "assets/album5/doll-face-cover.webp",
+    "Pretty breaks the mold"
+  ],
+  "future-ex": [
+    "Future Ex",
+    "assets/album5/future-ex-cover.webp",
+    "Heartbreak on fast-forward"
+  ],
+  "going-down": [
+    "Going Down",
+    "assets/album5/going-down-cover.webp",
+    "Dancing through the chaos"
+  ],
+  "body-potion": [
+    "Body Potion",
+    "assets/album5/body-potion-cover.webp",
+    "A sip of chemistry"
+  ],
+  "untouchable": [
+    "Untouchable",
+    "assets/album5/untouchable-cover.webp",
+    "Unshaken in the storm"
+  ],
+  "electric-tangerine": [
+    "Electric Tangerine",
+    "assets/album5/electric-tangerine-cover.webp",
+    "Citrus with a kick"
+  ],
+  "anxiety": [
+    "Anxiety",
+    "assets/album5/assets/album5/anxiety-cover.webp?v=20261115",
+    "Brave through the butterflies"
+  ],
+  "spit": [
+    "Spit",
+    "assets/album5/spit-cover.webp",
+    "Lip service with bite"
+  ],
+  "wild-card": [
+    "Wild Card",
+    "assets/album5/wild-card-cover.webp",
+    "Deal me a stranger"
+  ],
+  "overload": [
+    "Overload",
+    "assets/album5/overload-cover.webp",
+    "Bass through the roof"
+  ],
+  "playlist": [
+    "Playlist",
+    "assets/album5/playlist-cover.webp",
+    "Put me on repeat"
+  ],
+  "keep-up-with-me": [
+    "Keep Up With Me",
+    "JKeepUpWithMeFixed.png?v=20261120-arm-fix",
+    "Flirt at full speed"
+  ],
+  "red-light-go": [
+    "Red Light Go",
+    "JRedLightGo.png",
+    "Green light for mischief"
+  ],
+  "spotlight": [
+    "Spotlight",
+    "JSpotlight.png",
+    "Hustle behind the glow"
+  ],
+  "turn-around": [
+    "Turn Around",
+    "JTurnAround.png",
+    "One last backward glance"
+  ],
+  "whats-your-sign": [
+    "What's Your Sign?",
+    "JWhatsYourSign.png",
+    "Horoscope meets pickup line"
+  ],
+  "you-saw-me": [
+    "You Saw Me",
+    "JYouSawMe.png",
+    "Seen beyond the dress"
+  ],
+  "when-the-sun-comes-back": [
+    "When the Sun Comes Back",
+    "JWhenTheSunComesBack.png",
+    "Stay until it’s golden"
+  ],
+  "losing-it": [
+    "Losing It",
+    "JLosingIt.png",
+    "Cool officially lost"
+  ],
+  "youre-missing-the-party": [
+    "You're Missing the Party",
+    "JYouremissingtheparty.png",
+    "Your invitation still stands"
+  ]
+}
