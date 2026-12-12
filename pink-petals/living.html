@@ -78,7 +78,11 @@
 .pp-story-foot{text-align:center;color:#e8bfd6;font-size:.86rem;margin:20px auto 0;max-width:620px;line-height:1.6}
 .pp-story-book:focus-visible{outline:4px solid #e889bc;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.pp-after-dark *{scroll-behavior:auto!important}}
-</style></head>
+</style><meta property="og:title" content="Pink Petals | Jahntella’s Free Living Ebook">
+<meta property="og:description" content="A little time for yourself, Sweetie. Read, listen and choose from four mini dramas.">
+<meta property="og:url" content="https://jahntella.com/pink-petals/living.html">
+<meta property="og:image" content="https://jahntella.com/assets/album3/JPinkPetalsNEW.png">
+</head>
 <body><header><a href="../">Jahntella ♡</a><a href="./">← Original Ebook</a></header>
 <main>
 <section class="intro"><p class="eyebrow">🌸 The Sparkle Era · An interactive book</p><h1>Pink Petals: Living Pages</h1><p>Turn the original illustrated pages. When you find a pink play button on Jahntella's picture, tap it to hear her speak.</p></section>
@@ -86,6 +90,12 @@
 <div id="readerTop"><div class="controls"><button id="prev" type="button" disabled>‹ Previous</button><strong id="indicator" aria-live="polite">Opening your book…</strong><button id="next" type="button" disabled>Next ›</button></div>
 <div class="reader" id="reader"><div class="sheet" id="sheet"><canvas id="page" role="img" aria-label="Illustrated Pink Petals ebook page"></canvas><div id="pageProductHotspots" aria-label="Product title links"></div><div id="pageNoteTriggers" aria-label="Jahntella product notes"></div><aside id="pageNotePopup" class="petals-in-page-note" hidden aria-label="Jahntella product message"><button type="button" class="petals-note-close" id="pageNoteClose" aria-label="Close Jahntella note">×</button><b>♡ A little note from Jahntella</b><h4 id="pageNoteTitle"></h4><p id="pageNoteText"></p><a id="pageNoteShop" class="petals-note-shop" target="_blank" rel="noopener noreferrer external">See examples & shopping options ↗</a></aside><div class="petals-note-page-list" id="pageNoteFallback" hidden><button type="button" id="pageNoteChoose">♡ Jahntella’s product notes</button></div><button class="petals-edge-arrow petals-edge-prev" type="button" id="edgePrev" aria-label="Previous ebook page" title="Previous page" disabled>‹</button><button class="petals-edge-arrow petals-edge-next" type="button" id="edgeNext" aria-label="Next ebook page" title="Next page" disabled>›</button><button class="play-picture" id="playPhoto" type="button" hidden>▶ Tap to hear Jahntella</button></div>
 <div class="fallback" id="fallback" hidden><p>The original Pink Petals book is still here, even if interactive pages aren't supported by this browser.</p><iframe id="pdf" title="Pink Petals illustrated PDF"></iframe><a class="pill" href="../pink-petals-living-ebook.pdf" download>↓ Download the original book</a></div></div></div>
+<div class="sharebar" role="group" aria-label="Pass a petal forward" style="margin:14px auto 6px">
+<button id="share" class="pill" type="button" style="background:#902452;color:white">🌸 Pass a Petal Forward</button>
+<a class="pill" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjahntella.com%2Fpink-petals%2Fliving.html">Facebook</a>
+<a class="pill" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=%F0%9F%8C%B8%20A%20little%20me-time%20for%20you%2C%20Sweetie!%20Enjoy%20Jahntella%E2%80%99s%20free%20Pink%20Petals%20Living%20Ebook.%20https%3A%2F%2Fjahntella.com%2Fpink-petals%2Fliving.html">WhatsApp</a>
+<button class="pill" id="copyPetal" type="button">Copy Link</button>
+</div><p id="status" class="status" aria-live="polite" style="overflow-wrap:anywhere"></p>
 <div id="pageProductLinks" class="petals-page-products" hidden aria-label="Product headings on pages 11 through 14"><strong>♡ Explore the little luxuries mentioned in these pages</strong><div class="product-heading-links" id="productHeadingLinks"></div></div>
 <aside id="ppIntimateNote" class="pp-intimate-note" hidden aria-live="polite"><p class="eyebrow">A little moment with Jahntella ♡</p><h3 id="ppIntimateTitle"></h3><div id="ppIntimateBody"></div></aside>
 <p id="wellnessJump" class="wellness-jump" hidden><a href="#wellnessGuide">🌸 See examples of the products mentioned on these pages</a></p><p class="reader-note">♡ Four special portraits come to life · The 27-page book itself remains unchanged.</p>
@@ -110,7 +120,7 @@
  <div class="pp-story-actions"><button type="button" id="ppStoryPrev">‹ Previous scene</button><span class="pp-story-count" id="ppStoryCount">1 / 4</span><button type="button" id="ppStoryNext">Next scene ›</button></div>
  <p class="pp-story-foot">A little romance for your imagination. Follow the feeling or simply enjoy the story. You decide what this moment means to you. ♡</p>
  </div></section>
-<div class="sharebar"><a class="pill" href="./">🌸 Return to the original reader</a><a class="pill" href="../pink-petals-living-ebook.pdf" download>↓ Download the ebook</a><button id="share" class="pill" type="button">♡ Share a petal</button></div><p id="status" class="status" aria-live="polite"></p>
+<div class="sharebar"><a class="pill" href="./">🌸 Return to the original reader</a><a class="pill" href="../pink-petals-living-ebook.pdf" download>↓ Download the ebook</a></div>
 </main>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle"><div class="modalbox"><button class="close" type="button" id="close" aria-label="Close video">×</button><p class="eyebrow">A moment with Jahntella 🌸</p><h2 id="popTitle">Hey, Sweetie</h2><video controls playsinline preload="none" id="popVideo"></video><p>Close the video to pick up right where you left off.</p></div></div>
 <div class="music"><strong>🎵 Pink Petals — Jahntella</strong><button id="songPlay" type="button">▶ Play</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Song progress"><small id="clock">0:00 / 0:00</small><audio id="song" preload="metadata" src="../sweetville/pink-petals.mp3"></audio></div>
@@ -352,8 +362,22 @@ song.addEventListener('pause',()=>songPlay.textContent='▶ Play');
 song.addEventListener('timeupdate',()=>{if(song.duration)seek.value=String(Math.round(song.currentTime/song.duration*1000));clock.textContent=fmt(song.currentTime)+' / '+fmt(song.duration)});
 song.addEventListener('loadedmetadata',()=>clock.textContent='0:00 / '+fmt(song.duration));
 seek.addEventListener('input',()=>{if(song.duration)song.currentTime=+seek.value/1000*song.duration});
-const shareUrl=location.origin+'/pink-petals/',shareText="🌸 A little softness and self-love from Jahntella. Explore the Pink Petals Living Ebook: "+shareUrl;
-byId('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Pink Petals — The Living Ebook',text:shareText,url:shareUrl})}catch(e){}}else{try{await navigator.clipboard.writeText(shareUrl);status.textContent='Link copied — pass a petal forward! 🌸'}catch(e){status.textContent=shareUrl}}});
+const shareUrl='https://jahntella.com/pink-petals/living.html', shareText='🌸 A little me-time for you, Sweetie! Enjoy Jahntella’s free Pink Petals Living Ebook.';
+async function copyPetal(){
+ try{
+  await navigator.clipboard.writeText(shareUrl);
+  status.textContent='Link copied! Send a little self-love to a friend. 🌸';
+ }catch(e){status.textContent='Copy this link — '+shareUrl}
+}
+byId('copyPetal').addEventListener('click',copyPetal);
+byId('share').addEventListener('click',async()=>{
+ status.textContent='';
+ if(navigator.share){
+  try{await navigator.share({title:'Pink Petals — The Living Ebook',text:shareText,url:shareUrl});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ await copyPetal();
+});
 function ready(){
  if(!window.pdfjsLib){showFallback('Interactive page rendering is unavailable in this browser. The original PDF still works.');return}
  try{
