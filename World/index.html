@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jahntella World ♡ Sweeties Music Journal</title>
+<meta name="description" content="Make a free music journal page, press play and dance with Sweeties in China and the Philippines.">
+<meta property="og:image" content="https://jahntella.com/JSpotlight.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:22px;background:radial-gradient(ellipse at 80% 15%,#462041,transparent 60%),#140f20;color:#fff6fc;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #ffffff30;padding-bottom:16px}a{color:#ffc1df}strong,small{letter-spacing:.17em;font-weight:800}main{display:grid;grid-template-columns:1fr 46%;gap:6%;align-items:center;padding:35px 0}h1{font:italic 66px/.99 Georgia;margin:14px 0;color:#ffbade}p{color:#eddaed}button,textarea{font:inherit;border:1px solid #ffffff50;border-radius:16px;background:#ffffff09;color:inherit;padding:12px}button{cursor:pointer;font-weight:650;flex:1}button:hover{border-color:white}button[aria-pressed=true],#save{background:#ffbade;color:#30122a}audio,textarea,canvas,#save{width:100%}audio{margin:10px 0}textarea{resize:vertical;margin:6px 0}canvas{display:block;border-radius:8px;box-shadow:0 18px 50px #07020c88}aside{min-width:0}section{min-width:0}#caption{font-size:15px;white-space:pre-line}#copy{padding:7px 15px}small{color:#87eae8}#track{margin:18px 0 0}#lang{font-size:14px;padding:6px 12px}
+@media(max-width:740px){main{display:block;padding:18px 0}h1{font-size:46px}aside{margin:25px auto;max-width:470px}body{padding:16px}header{font-size:14px}}
+</style>
+<header><strong>JAHNTELLA ♡</strong><a href="/">Music Lounge ↗</a></header>
+<main><section><small>WORLD TOUR　 /　 JOURNAL 01</small>
+<h1>Dear Sweetie,</h1>
+<nav><button id="cn">中国 · China</button><button id="ph">Pilipinas · Philippines</button></nav>
+<p><button id="lang"></button></p>
+<p id="intro"></p><h3 id="track"></h3>
+<audio controls loop preload="none"></audio>
+<label for="note" id="prompt"></label>
+<textarea id="note" maxlength="90" rows="2"></textarea>
+<button id="save"></button>
+<p id="caption"></p><button id="copy"></button>
+</section><aside><canvas width="1080" height="1350" aria-label="Music journal preview"></canvas></aside></main>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d'), art=new Image(), player=$('audio')
+const editions={
+ph:['Spotlight','/Spotlight.mp3','/JSpotlight.png','PILIPINAS','fil'],
+cn:['Body Potion','/assets/album5/body-potion.mp3','/assets/album5/body-potion-cover.webp','中国','zh-Hans']}
+const words={
+ph:['Kumusta, Sweetie! Isulat ang sagot mo o i-save ang blangkong page. Sa chorus, ipakita ang isang step na paulit-ulit mong pinagpraktisan.','Anong step ang kaya mo na ngayon?','I-save ang journal ♡ PNG','Kinaya ko rin ’tong step na ’to! 💗 Ikaw naman, Sweetie! Sayaw tayo sa Spotlight ni Jahntella.','Kopyahin ang caption','Nakopya na!','Ang sayaw ko'],
+cn:['嗨，Sweetie！写下心情，或保存空白手帐页。副歌一响，先跟着节拍摆摆肩，再用一个动作跳出今天的心情。','今天的心情，像哪个舞蹈动作？','保存手帐页 ♡ PNG','今天的心情，跳给你看 💗 跟我一起跳 Jahntella 的《Body Potion》吧！','复制文案','已复制！','我的舞蹈手帐'],
+en:['Write a note or save a blank page. ','','Save journal ♡ PNG','','Copy caption','Copied!','My dance diary']}
+const notes={}
+let id,w,english,ready=false
+function show(key,en=false){
+const [song,src,pic,place,locale]=editions[key]
+if(id!==key){if(id)notes[id]=$('#note').value;id=key;ready=false;$('#save').disabled=true;player.src=src;art.src=pic;$('#note').value=notes[key]||''}
+english=en;w=words[en?'en':id].slice()
+if(en){const ph=id==='ph';w[0]+=ph?'When the chorus hits, show us the step you kept practicing.':'Sway your shoulders to the chorus, then turn today’s mood into one move.'
+w[1]=ph?'What move did you finally master?':'What dance move fits your mood today?'
+w[3]=ph?'Finally nailed this step 💗 Your turn, Sweetie! Dance to Spotlight by Jahntella.':'Here’s my mood in one move 💗 Dance to Body Potion by Jahntella with me!'}
+document.documentElement.lang=en?'en':locale
+for(const k in editions)$('#'+k).setAttribute('aria-pressed',k===id)
+$('#lang').textContent=en?(id==='ph'?'Filipino':'简体中文'):'English'
+$('#track').textContent='♫  '+song+'  ·  Jahntella'
+;['intro','prompt','save','caption','copy'].forEach((k,i)=>$('#'+k).textContent=w[i])
+$('#caption').textContent+='\nhttps://jahntella.com/World/#'+id+'\n#Jahntella #Sweeties '+(id==='ph'?'#Spotlight #SayawPinoy #JournalPH':'#BodyPotion #舞蹈挑战 #手帐日常')
+draw()}
+function draw(){
+const [song,,,place]=editions[id],pink=id==='ph'?'#ffbada':'#b0f3ed',ink='#351833'
+function rect(x,y,b,h,color){g.fillStyle=color;g.fillRect(x,y,b,h)}
+function line(t,x,y,size,font='bold',color=ink,max=910){g.fillStyle=color;g.font=font+' '+size+'px system-ui';g.fillText(t,x,y,max)}
+rect(0,0,1080,1350,'#fff8f2')
+for(let y=20;y<1350;y+=32)for(let x=20;x<1080;x+=32)rect(x,y,3,3,'#ecdbe2')
+rect(0,0,1080,110,ink);line('J A H N T E L L A   /   WORLD',62,70,38,'bold',pink);line(place,755,70,36,'bold','white',280)
+g.save();g.translate(65,190);g.rotate(-.061);rect(6,10,466,485,'#e9d7de');rect(0,0,466,485,'white')
+if(ready)g.drawImage(art,14,14,438,438);else line(song,30,250,60,'bold',ink,410)
+rect(128,-20,210,54,pink+'df');g.restore()
+line('✦   01   /   ♫',585,245,44);line(song,580,360,82,'italic bold',ink,443);line('Jahntella',585,425,44,'normal')
+for(let i=0;i<48;i++){let h=14+Math.abs(Math.sin(i*.41)*Math.cos(i*.12))*100;rect(590+i*8,530-h/2,5,h,ink)}
+line('♡',875,680,105,'normal','#d24785')
+rect(60,726,960,112,pink);line(w[6],88,804,62);line(w[1],80,911,43)
+let rows=['']
+for(const ch of $('#note').value){g.font='normal 40px system-ui';if(ch==='\n'||g.measureText(rows.at(-1)+ch).width>909)rows.push('');if(ch!=='\n')rows[rows.length-1]+=ch}
+for(let i=0;i<4;i++){line(rows[i]||'',81,985+i*70,40,'normal');rect(80,1002+i*70,920,2,'#ceb7c5')}
+$('#note').setCustomValidity(rows.length>4?'4 lines max ♡':'')
+line('jahntella.com/World',80,1300,34);line('#Sweeties   ♡',740,1300,34)}
+art.onerror=()=>{$('#save').disabled=false;draw()}
+art.onload=()=>{ready=true;$('#save').disabled=false;draw()}
+$('#note').oninput=draw
+$('#lang').onclick=()=>show(id,!english)
+for(const k in editions)$('#'+k).onclick=()=>{location.hash=k;show(k)}
+$('#save').onclick=()=>{if(!$('#note').reportValidity())return;const a=document.createElement('a');a.href=c.toDataURL();a.download='Jahntella-'+id+'.png';a.click()}
+$('#copy').onclick=async()=>{const el=$('#caption');try{await navigator.clipboard.writeText(el.innerText);$('#copy').textContent=w[5]}catch{getSelection().selectAllChildren(el)}}
+onhashchange=()=>show(location.hash==='#cn'?'cn':'ph')
+onhashchange()
+</script></html>
