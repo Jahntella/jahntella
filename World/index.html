@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jahntella World ♡ Sweeties Music Journal</title>
-<meta name="description" content="Make a free music journal page, press play and dance with Sweeties in China and the Philippines.">
+<meta name="description" content="Make a free music journal page, press play and dance with Sweeties around the world.">
 <meta property="og:image" content="https://jahntella.com/JSpotlight.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:22px;background:radial-gradient(ellipse at 80% 15%,#462041,transparent 60%),#140f20;color:#fff6fc;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #ffffff30;padding-bottom:16px}a{color:#ffc1df}strong,small{letter-spacing:.17em;font-weight:800}main{display:grid;grid-template-columns:1fr 46%;gap:6%;align-items:center;padding:35px 0}h1{font:italic 66px/.99 Georgia;margin:14px 0;color:#ffbade}p{color:#eddaed}button,textarea{font:inherit;border:1px solid #ffffff50;border-radius:16px;background:#ffffff09;color:inherit;padding:12px}button{cursor:pointer;font-weight:650;flex:1}button:hover{border-color:white}button[aria-pressed=true],#save{background:#ffbade;color:#30122a}audio,textarea,canvas,#save{width:100%}audio{margin:10px 0}textarea{resize:vertical;margin:6px 0}canvas{display:block;border-radius:8px;box-shadow:0 18px 50px #07020c88}aside{min-width:0}section{min-width:0}#caption{font-size:15px;white-space:pre-line}#copy{padding:7px 15px}small{color:#87eae8}#track{margin:18px 0 0}#lang{font-size:14px;padding:6px 12px}
 @media(max-width:740px){main{display:block;padding:18px 0}h1{font-size:46px}aside{margin:25px auto;max-width:470px}body{padding:16px}header{font-size:14px}}
-</style>
+select{width:100%;padding:13px;border:1px solid #ffbade;border-radius:14px;background:#321b36;color:white;font:inherit}#save:disabled{opacity:.6}#fallback{display:block;text-align:center;margin-top:10px}#fallback[hidden]{display:none}</style>
 <header><strong>JAHNTELLA ♡</strong><a href="/">Music Lounge ↗</a></header>
-<main><section><small>WORLD TOUR　 /　 JOURNAL 01</small>
+<main><section><small>AROUND THE WORLD　 /　 JOURNAL 01</small>
 <h1>Dear Sweetie,</h1>
-<nav><button id="cn">中国 · China</button><button id="ph">Pilipinas · Philippines</button></nav>
+<select aria-label="Around the World"><option value="ph">Pilipinas · Philippines</option><option value="cn">中国 · China</option><option value="jp">日本 · Japan</option><option value="kr">한국 · South Korea</option><option value="br">Brasil · Brazil</option><option value="id">Indonesia</option><option value="th">ไทย · Thailand</option><option value="es">Español · Spanish</option></select>
 <p><button id="lang"></button></p>
 <p id="intro"></p><h3 id="track"></h3>
 <audio controls loop preload="none"></audio>
@@ -28,21 +28,25 @@ const words={
 ph:['Kumusta, Sweetie! Isulat ang sagot mo o i-save ang blangkong page. Sa chorus, ipakita ang isang step na paulit-ulit mong pinagpraktisan.','Anong step ang kaya mo na ngayon?','I-save ang journal ♡ PNG','Kinaya ko rin ’tong step na ’to! 💗 Ikaw naman, Sweetie! Sayaw tayo sa Spotlight ni Jahntella.','Kopyahin ang caption','Nakopya na!','Ang sayaw ko'],
 cn:['嗨，Sweetie！写下心情，或保存空白手帐页。副歌一响，先跟着节拍摆摆肩，再用一个动作跳出今天的心情。','今天的心情，像哪个舞蹈动作？','保存手帐页 ♡ PNG','今天的心情，跳给你看 💗 跟我一起跳 Jahntella 的《Body Potion》吧！','复制文案','已复制！','我的舞蹈手帐'],
 en:['Write a note or save a blank page. ','','Save journal ♡ PNG','','Copy caption','Copied!','My dance diary']}
+Object.assign(editions,{"jp":["Turn Around","/Turn%20Around.mp3","/JTurnAround.png","日本","ja"],"kr":["Red Light Go","/Red%20Light%20Go.mp3","/JRedLightGo.png","한국","ko"],"br":["Keep Up With Me","/Keep%20Up%20With%20Me.mp3","/JKeepUpWithMeFixed.png?v=20261120-arm-fix","BRASIL","pt-BR"],"id":["Tick Tock","/assets/album5/tik-tok.mp3","/assets/album5/tick-tock-cover.webp","INDONESIA","id"],"th":["When the Sun Comes Back","/When%20The%20Sun%20Comes%20Back.mp3","/JWhenTheSunComesBack.png","ไทย","th"],"es":["You Saw Me","/You%20Saw%20Me.mp3","/JYouSawMe.png","ESPAÑOL","es"]})
+Object.assign(words,{"jp":["サビでくるっと回って、最後はお気に入りのポーズで決めてね。","どんなポーズで決めたい？","手帳を保存 ♡ PNG","最後のポーズに注目してね♡ 次はあなたの番！\n♫ Turn Around · Jahntella","投稿文をコピー","コピーしました","ダンス日記"],"kr":["후렴에 맞춰 춤을 추다가 빨간불에 멈추듯 포즈를 취해 봐요.","어떤 포즈로 멈출까요?","일기 저장 ♡ PNG","빨간불에 딱 멈춰 봐요! 다음은 당신 차례 💗\n♫ Red Light Go · Jahntella","문구 복사","복사 완료","댄스 일기"],"br":["Invente um passinho de quatro tempos e convide alguém pra acompanhar você no refrão.","Como se chama o seu passinho?","Salvar diário ♡ PNG","Será que você acompanha meu passinho? Vem dançar comigo! 💗\n♫ Keep Up With Me · Jahntella","Copiar legenda","Copiado!","Meu diário de dança"],"id":["Gerakkan tanganmu seperti jarum jam, lalu ikuti irama dengan langkah kecil saat bagian reff.","Jam berapa kamu paling suka menari?","Simpan jurnal ♡ PNG","Tik tok, waktunya menari! Yuk, coba gerakanku 💗\n♫ Tick Tock · Jahntella","Salin caption","Tersalin!","Jurnal tariku"],"th":["เริ่มด้วยการกอดตัวเอง แล้วค่อย ๆ กางแขนรับแสงแดดตอนท่อนฮุก","วันนี้อะไรทำให้คุณยิ้มได้?","บันทึกภาพ ♡ PNG","ส่งรอยยิ้มผ่านท่าเต้นนี้ มาเต้นด้วยกันนะ 💗\n♫ When the Sun Comes Back · Jahntella","คัดลอกแคปชัน","คัดลอกแล้ว","บันทึกการเต้น"],"es":["Empieza de espaldas y mira a la cámara justo cuando entre el estribillo.","¿Qué quieres expresar con la mirada?","Guardar diario ♡ PNG","¿Viste esa mirada? Ahora te toca a ti 💗\n♫ You Saw Me · Jahntella","Copiar texto","¡Copiado!","Mi diario de baile"]})
+const translated={"jp":["Turn on the chorus and finish with your favorite pose.","What’s your finishing pose?","Watch my final pose! Your turn ♡\n♫ Turn Around · Jahntella"],"kr":["Dance to the chorus and freeze like you’ve hit a red light.","What’s your freeze pose?","Freeze on red! Your turn 💗\n♫ Red Light Go · Jahntella"],"br":["Make up a four-count step and invite a friend to follow along.","What’s your step called?","Can you keep up with my step? Dance with me 💗\n♫ Keep Up With Me · Jahntella"],"id":["Move your arms like clock hands, then add tiny steps on the chorus.","When do you love to dance?","Tick tock, time to dance! Try my moves 💗\n♫ Tick Tock · Jahntella"],"th":["Start with a hug, then open your arms to the sun on the chorus.","What made you smile today?","Sending a smile through this dance. Join me 💗\n♫ When the Sun Comes Back · Jahntella"],"es":["Start facing away and look into the camera as the chorus begins.","What do your eyes say?","Did you catch that look? Your turn 💗\n♫ You Saw Me · Jahntella"]},languages={"ph":"Filipino","cn":"简体中文","jp":"日本語","kr":"한국어","br":"Português","id":"Bahasa Indonesia","th":"ภาษาไทย","es":"Español"},tags={"ph":"#Spotlight #SayawPinoy #JournalPH","cn":"#BodyPotion #舞蹈挑战 #手帐日常","jp":"#踊ってみた #手帳タイム","kr":"#댄스챌린지 #다꾸","br":"#Passinho #Dança","id":"#TantanganMenari #JurnalHarian","th":"#เต้นตาม #เขียนไดอารี่","es":"#RetoDeBaile #DiarioCreativo"}
 const notes={}
 let id,w,english,ready=false
 function show(key,en=false){
 const [song,src,pic,place,locale]=editions[key]
 if(id!==key){if(id)notes[id]=$('#note').value;id=key;ready=false;$('#save').disabled=true;player.src=src;art.src=pic;$('#note').value=notes[key]||''}
 english=en;w=words[en?'en':id].slice()
-if(en){const ph=id==='ph';w[0]+=ph?'When the chorus hits, show us the step you kept practicing.':'Sway your shoulders to the chorus, then turn today’s mood into one move.'
+if(en&&translated[id]){const [a,b,f]=translated[id];w[0]+=a;w[1]=b;w[3]=f}
+else if(en){const ph=id==='ph';w[0]+=ph?'When the chorus hits, show us the step you kept practicing.':'Sway your shoulders to the chorus, then turn today’s mood into one move.'
 w[1]=ph?'What move did you finally master?':'What dance move fits your mood today?'
 w[3]=ph?'Finally nailed this step 💗 Your turn, Sweetie! Dance to Spotlight by Jahntella.':'Here’s my mood in one move 💗 Dance to Body Potion by Jahntella with me!'}
 document.documentElement.lang=en?'en':locale
-for(const k in editions)$('#'+k).setAttribute('aria-pressed',k===id)
-$('#lang').textContent=en?(id==='ph'?'Filipino':'简体中文'):'English'
+$('select').value=id
+$('#lang').textContent=en?languages[id]:'English'
 $('#track').textContent='♫  '+song+'  ·  Jahntella'
 ;['intro','prompt','save','caption','copy'].forEach((k,i)=>$('#'+k).textContent=w[i])
-$('#caption').textContent+='\nhttps://jahntella.com/World/#'+id+'\n#Jahntella #Sweeties '+(id==='ph'?'#Spotlight #SayawPinoy #JournalPH':'#BodyPotion #舞蹈挑战 #手帐日常')
+$('#caption').textContent+='\nhttps://jahntella.com/World/#'+id+'\n#Jahntella #Sweeties '+tags[id]
 draw()}
 function draw(){
 const [song,,,place]=editions[id],pink=id==='ph'?'#ffbada':'#b0f3ed',ink='#351833'
@@ -67,9 +71,9 @@ art.onerror=()=>{$('#save').disabled=false;draw()}
 art.onload=()=>{ready=true;$('#save').disabled=false;draw()}
 $('#note').oninput=draw
 $('#lang').onclick=()=>show(id,!english)
-for(const k in editions)$('#'+k).onclick=()=>{location.hash=k;show(k)}
-$('#save').onclick=()=>{if(!$('#note').reportValidity())return;const a=document.createElement('a');a.href=c.toDataURL();a.download='Jahntella-'+id+'.png';a.click()}
+$('select').onchange=event=>{location.hash=event.target.value}
+$('#save').onclick=()=>{if(!$('#note').reportValidity())return;const name='Jahntella-'+id+'.png';c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})}
 $('#copy').onclick=async()=>{const el=$('#caption');try{await navigator.clipboard.writeText(el.innerText);$('#copy').textContent=w[5]}catch{getSelection().selectAllChildren(el)}}
-onhashchange=()=>show(location.hash==='#cn'?'cn':'ph')
+onhashchange=()=>show(Object.hasOwn(editions,location.hash.slice(1))?location.hash.slice(1):'ph')
 onhashchange()
 </script></html>
