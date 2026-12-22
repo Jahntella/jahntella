@@ -6,21 +6,22 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:22px;background:radial-gradient(ellipse at 80% 15%,#462041,transparent 60%),#140f20;color:#fff6fc;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #ffffff30;padding-bottom:16px}a{color:#ffc1df}strong,small{letter-spacing:.17em;font-weight:800}main{display:grid;grid-template-columns:1fr 46%;gap:6%;align-items:center;padding:35px 0}h1{font:italic 66px/.99 Georgia;margin:14px 0;color:#ffbade}p{color:#eddaed}button,textarea{font:inherit;border:1px solid #ffffff50;border-radius:16px;background:#ffffff09;color:inherit;padding:12px}button{cursor:pointer;font-weight:650;flex:1}button:hover{border-color:white}button[aria-pressed=true],#save{background:#ffbade;color:#30122a}audio,textarea,canvas,#save{width:100%}audio{margin:10px 0}textarea{resize:vertical;margin:6px 0}canvas{display:block;border-radius:8px;box-shadow:0 18px 50px #07020c88}aside{min-width:0}section{min-width:0}#caption{font-size:15px;white-space:pre-line}#copy{padding:7px 15px}small{color:#87eae8}#track{margin:18px 0 0}#lang{font-size:14px;padding:6px 12px}
 @media(max-width:740px){main{display:block;padding:18px 0}h1{font-size:46px}aside{margin:25px auto;max-width:470px}body{padding:16px}header{font-size:14px}}
-select{width:100%;padding:13px;border:1px solid #ffbade;border-radius:14px;background:#321b36;color:white;font:inherit}#save:disabled{opacity:.6}#fallback{display:block;text-align:center;margin-top:10px}#fallback[hidden]{display:none}</style>
-<header><strong>JAHNTELLA ♡</strong><a href="/">Music Lounge ↗</a></header>
-<main><section><small>AROUND THE WORLD　 /　 JOURNAL 01</small>
+select{width:100%;padding:13px;border:1px solid #ffbade;border-radius:14px;background:#321b36;color:white;font:inherit}#save:disabled{opacity:.6}#fallback{display:block;text-align:center;margin-top:10px}#fallback[hidden]{display:none}body{--accent:#ffbade;padding-inline:28px}select{margin:4px 0 10px;min-width:0}#controls{display:grid;grid-template-columns:34% 1fr;gap:10px}label{min-width:0}button{font-size:14px;padding:10px}button:hover,select{border-color:var(--accent)}h1,small{color:var(--accent)}h1{font-size:clamp(36px,5vw,58px)}#save{background:var(--accent)}aside{position:sticky;top:14px;align-self:start}#sky i{position:fixed;pointer-events:none;color:var(--accent);animation:drift 6s ease-in-out infinite alternate;opacity:.65;font:18px Georgia}#sky i:nth-child(odd){left:4px}#sky i:nth-child(even){right:4px}@keyframes drift{to{transform:translateY(-36px) rotate(24deg);opacity:.25}}body.still #sky i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){#sky i{animation:none!important}#motion{display:none}}@media(max-width:740px){aside{position:static}main{display:flex;flex-direction:column;gap:16px}section,aside{width:100%}header{flex-wrap:wrap}#sky i{font-size:14px}#sky i:nth-child(n+7){display:none}body{padding-inline:23px}}#caption{overflow-wrap:anywhere}#motion{flex:none}#poster{width:100%;margin-top:10px}#intro{white-space:pre-line}#stamp{display:block;font:700 13px system-ui;letter-spacing:.12em;margin:14px 0;color:var(--accent)}button:disabled{opacity:.55}
+</style>
+<div id="sky" aria-hidden="true"></div><header><button id="motion" aria-label="Pause decorations" aria-pressed="false">Ⅱ ✦</button><strong>JAHNTELLA ♡</strong><a href="/">Music Lounge ↗</a></header>
+<main><section><small>AROUND THE WORLD　 /　 MUSIC JOURNAL</small>
 <h1>Dear Sweetie,</h1>
-<select aria-label="Around the World"><option value="ph">Pilipinas · Philippines</option><option value="cn">中国 · China</option><option value="jp">日本 · Japan</option><option value="kr">한국 · South Korea</option><option value="br">Brasil · Brazil</option><option value="id">Indonesia</option><option value="th">ไทย · Thailand</option><option value="es">Español · Spanish</option></select>
+<select aria-label="Around the World"><option value="ph">Pilipinas · Philippines</option><option value="cn">中国 · China</option><option value="jp">日本 · Japan</option><option value="kr">한국 · South Korea</option><option value="br">Brasil · Brazil</option><option value="id">Indonesia</option><option value="th">ไทย · Thailand</option><option value="es">Español · Spanish</option><option value="en">English · Worldwide</option></select><div id="controls"><label><span id="eraLabel"></span><select id="era"></select></label><label><span id="songLabel"></span><select id="song"></select></label></div>
 <p><button id="lang"></button></p>
 <p id="intro"></p><h3 id="track"></h3>
 <audio controls loop preload="none"></audio>
 <label for="note" id="prompt"></label>
-<textarea id="note" maxlength="90" rows="2"></textarea>
+<textarea id="note" maxlength="90" dir="auto" rows="2"></textarea>
 <button id="save"></button>
-<p id="caption"></p><button id="copy"></button>
-</section><aside><canvas width="1080" height="1350" aria-label="Music journal preview"></canvas></aside></main>
+<p id="caption"></p><button id="copy"></button> <button id="link"></button>
+</section><aside><span id="stamp"></span><canvas width="1080" height="1350" aria-label="Music journal preview"></canvas><button id="poster"></button><p role="status" id="status"></p></aside></main>
 <script>
-const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d'), art=new Image(), player=$('audio')
+const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d'), player=$('audio')
 const editions={
 ph:['Spotlight','/Spotlight.mp3','/JSpotlight.png','PILIPINAS','fil'],
 cn:['Body Potion','/assets/album5/body-potion.mp3','/assets/album5/body-potion-cover.webp','中国','zh-Hans']}
@@ -31,49 +32,119 @@ en:['Write a note or save a blank page. ','','Save journal ♡ PNG','','Copy cap
 Object.assign(editions,{"jp":["Turn Around","/Turn%20Around.mp3","/JTurnAround.png","日本","ja"],"kr":["Red Light Go","/Red%20Light%20Go.mp3","/JRedLightGo.png","한국","ko"],"br":["Keep Up With Me","/Keep%20Up%20With%20Me.mp3","/JKeepUpWithMeFixed.png?v=20261120-arm-fix","BRASIL","pt-BR"],"id":["Tick Tock","/assets/album5/tik-tok.mp3","/assets/album5/tick-tock-cover.webp","INDONESIA","id"],"th":["When the Sun Comes Back","/When%20The%20Sun%20Comes%20Back.mp3","/JWhenTheSunComesBack.png","ไทย","th"],"es":["You Saw Me","/You%20Saw%20Me.mp3","/JYouSawMe.png","ESPAÑOL","es"]})
 Object.assign(words,{"jp":["サビでくるっと回って、最後はお気に入りのポーズで決めてね。","どんなポーズで決めたい？","手帳を保存 ♡ PNG","最後のポーズに注目してね♡ 次はあなたの番！\n♫ Turn Around · Jahntella","投稿文をコピー","コピーしました","ダンス日記"],"kr":["후렴에 맞춰 춤을 추다가 빨간불에 멈추듯 포즈를 취해 봐요.","어떤 포즈로 멈출까요?","일기 저장 ♡ PNG","빨간불에 딱 멈춰 봐요! 다음은 당신 차례 💗\n♫ Red Light Go · Jahntella","문구 복사","복사 완료","댄스 일기"],"br":["Invente um passinho de quatro tempos e convide alguém pra acompanhar você no refrão.","Como se chama o seu passinho?","Salvar diário ♡ PNG","Será que você acompanha meu passinho? Vem dançar comigo! 💗\n♫ Keep Up With Me · Jahntella","Copiar legenda","Copiado!","Meu diário de dança"],"id":["Gerakkan tanganmu seperti jarum jam, lalu ikuti irama dengan langkah kecil saat bagian reff.","Jam berapa kamu paling suka menari?","Simpan jurnal ♡ PNG","Tik tok, waktunya menari! Yuk, coba gerakanku 💗\n♫ Tick Tock · Jahntella","Salin caption","Tersalin!","Jurnal tariku"],"th":["เริ่มด้วยการกอดตัวเอง แล้วค่อย ๆ กางแขนรับแสงแดดตอนท่อนฮุก","วันนี้อะไรทำให้คุณยิ้มได้?","บันทึกภาพ ♡ PNG","ส่งรอยยิ้มผ่านท่าเต้นนี้ มาเต้นด้วยกันนะ 💗\n♫ When the Sun Comes Back · Jahntella","คัดลอกแคปชัน","คัดลอกแล้ว","บันทึกการเต้น"],"es":["Empieza de espaldas y mira a la cámara justo cuando entre el estribillo.","¿Qué quieres expresar con la mirada?","Guardar diario ♡ PNG","¿Viste esa mirada? Ahora te toca a ti 💗\n♫ You Saw Me · Jahntella","Copiar texto","¡Copiado!","Mi diario de baile"]})
 const translated={"jp":["Turn on the chorus and finish with your favorite pose.","What’s your finishing pose?","Watch my final pose! Your turn ♡\n♫ Turn Around · Jahntella"],"kr":["Dance to the chorus and freeze like you’ve hit a red light.","What’s your freeze pose?","Freeze on red! Your turn 💗\n♫ Red Light Go · Jahntella"],"br":["Make up a four-count step and invite a friend to follow along.","What’s your step called?","Can you keep up with my step? Dance with me 💗\n♫ Keep Up With Me · Jahntella"],"id":["Move your arms like clock hands, then add tiny steps on the chorus.","When do you love to dance?","Tick tock, time to dance! Try my moves 💗\n♫ Tick Tock · Jahntella"],"th":["Start with a hug, then open your arms to the sun on the chorus.","What made you smile today?","Sending a smile through this dance. Join me 💗\n♫ When the Sun Comes Back · Jahntella"],"es":["Start facing away and look into the camera as the chorus begins.","What do your eyes say?","Did you catch that look? Your turn 💗\n♫ You Saw Me · Jahntella"]},languages={"ph":"Filipino","cn":"简体中文","jp":"日本語","kr":"한국어","br":"Português","id":"Bahasa Indonesia","th":"ภาษาไทย","es":"Español"},tags={"ph":"#Spotlight #SayawPinoy #JournalPH","cn":"#BodyPotion #舞蹈挑战 #手帐日常","jp":"#踊ってみた #手帳タイム","kr":"#댄스챌린지 #다꾸","br":"#Passinho #Dança","id":"#TantanganMenari #JurnalHarian","th":"#เต้นตาม #เขียนไดอารี่","es":"#RetoDeBaile #DiarioCreativo"}
-const notes={}
-let id,w,english,ready=false
-function show(key,en=false){
-const [song,src,pic,place,locale]=editions[key]
-if(id!==key){if(id)notes[id]=$('#note').value;id=key;ready=false;$('#save').disabled=true;player.src=src;art.src=pic;$('#note').value=notes[key]||''}
-english=en;w=words[en?'en':id].slice()
-if(en&&translated[id]){const [a,b,f]=translated[id];w[0]+=a;w[1]=b;w[3]=f}
-else if(en){const ph=id==='ph';w[0]+=ph?'When the chorus hits, show us the step you kept practicing.':'Sway your shoulders to the chorus, then turn today’s mood into one move.'
-w[1]=ph?'What move did you finally master?':'What dance move fits your mood today?'
-w[3]=ph?'Finally nailed this step 💗 Your turn, Sweetie! Dance to Spotlight by Jahntella.':'Here’s my mood in one move 💗 Dance to Body Potion by Jahntella with me!'}
-document.documentElement.lang=en?'en':locale
-$('select').value=id
-$('#lang').textContent=en?languages[id]:'English'
-$('#track').textContent='♫  '+song+'  ·  Jahntella'
-;['intro','prompt','save','caption','copy'].forEach((k,i)=>$('#'+k).textContent=w[i])
-$('#caption').textContent+='\nhttps://jahntella.com/World/#'+id+'\n#Jahntella #Sweeties '+tags[id]
-draw()}
+const songs=[{"key":"fun-dipp","title":"Fun Dipp","artwork":"assets/fun-dipp-cover.webp","src":"fun-dipp-v430.mp4","era":"Sweet"},{"key":"pink-lips","title":"Pink Lips Remix","artwork":"assets/pink-lips-remix.webp","src":"pink-lips-remix-v430.mp4","era":"Sweet"},{"key":"bite-lip","title":"Bite Lip","artwork":"assets/album/sweet-era-art/bite-lip-cover.png","src":"sweetville/bite-lip-remastered.mp3?v=bite-lip-refresh-20261116","era":"Sweet"},{"key":"gloss","title":"Gloss","artwork":"assets/album/sweet-era-art/gloss-cover.png","src":"sweetville/gloss-remastered.mp3","era":"Sweet"},{"key":"your-girl","title":"I Want To Be Your Girl","artwork":"assets/music-thumbs/i-want-to-be-your-girl.webp","src":"sweetville/i-want-to-be-your-girl.mp3","era":"Sweet"},{"key":"embrace-me","title":"Embrace Me","artwork":"assets/music-thumbs/embrace-me.webp","src":"sweetville/embrace-me.mp3","era":"Sweet"},{"key":"we-come-together","title":"We Come Together","artwork":"assets/album/sweet-era-art/we-come-together-cover.png","src":"sweetville/we-come-together.mp3","era":"Sweet"},{"key":"play-with-me","title":"Play With Me","artwork":"assets/album/sweet-era-art/play-with-me-cover.png","src":"sweetville/play-with-me.mp3","era":"Sweet"},{"key":"carnival","title":"Carnival","artwork":"assets/album/sweet-era-art/carnival-cover.png","src":"sweetville/carnival.mp3","era":"Sweet"},{"key":"made-of-light","title":"Made of Light","artwork":"assets/album/sweet-era-art/made-of-light-cover.png","src":"sweetville/made-of-light.mp3","era":"Sweet"},{"key":"candy-wrapper","title":"Candy Wrapper","artwork":"assets/album/sweet-era-art/candy-wrapper-cover.png","src":"sweetville/candy-wrapper.mp3","era":"Sweet"},{"key":"playground","title":"Playground","artwork":"assets/album/sweet-era-art/playground-cover.png","src":"sweetville/playground.mp3","era":"Sweet"},{"key":"milk-shake","title":"Milk Shake","artwork":"assets/album/sweet-era-art/milk-shake-cover.png","src":"sweetville/milk-shake.mp3","era":"Sweet"},{"key":"tonight","title":"Tonight","artwork":"assets/album/sweet-era-art/tonight-cover.png","src":"sweetville/tonight.mp3","era":"Sweet"},{"key":"sweet-dreams","title":"Sweet Dreams","artwork":"assets/album2/JSweetDreamsNEW.png","src":"sweetville/sweet-dreams.mp3","era":"Shine"},{"key":"we-are-1","title":"We Are 1","artwork":"assets/album2/JWeAre1NEW.png","src":"sweetville/we-are-1.mp3","era":"Shine"},{"key":"boots-smile-attitude","title":"Boots, Smile & Attitude","artwork":"assets/album2/JBoots,Smile,AttitudeNEW.png","src":"sweetville/boots-smile-attitude.mp3","era":"Shine"},{"key":"midnight-rodeo","title":"Midnight Rodeo","src":"assets/album2/midnight-rodeo.mp3","artwork":"assets/album2/JMidnightRodeoNEW.png","era":"Shine"},{"key":"redline","title":"Redline","src":"assets/album2/redline.mp3","artwork":"assets/album2/JRedlineNEW.png","era":"Shine"},{"key":"smoke-show","title":"Smoke Show","src":"assets/album2/smoke-show.mp3","artwork":"assets/album2/JSmokeShowNEW.png","era":"Shine"},{"key":"chasing-me","title":"Chasing Me","src":"assets/album2/chasing-me.mp3","artwork":"assets/album2/JChasingMeNEW.png","era":"Shine"},{"key":"coming-down","title":"Coming Down","src":"assets/album2/coming-down.mp3","artwork":"assets/album2/JComingDownNEW.png","era":"Shine"},{"key":"you-and-me","title":"You and Me","src":"assets/album2/you-and-me.mp3","artwork":"assets/album2/JYouandMENEW.png","era":"Shine"},{"key":"come-here-come-close","title":"Come Here Come Close","src":"sweetville/come-here-come-close.mp3","artwork":"assets/album3/JComeHereComeCloseNEW.png","era":"Sparkle"},{"key":"touch","title":"Touch","src":"sweetville/touch.mp3","artwork":"assets/album3/JTouchNEW.png","era":"Sparkle"},{"key":"pull-me-in","title":"Pull Me In","src":"sweetville/pull-me-in.mp3","artwork":"assets/album3/JPullMeIn.png","era":"Sparkle"},{"key":"strip","title":"Strip","src":"sweetville/strip.mp3","artwork":"assets/album3/JStripNEW.png","era":"Sparkle"},{"key":"what-you-do-to-me","title":"What You Do to Me","src":"sweetville/what-you-do-to-me.mp3","artwork":"assets/album3/JWhatYouDoToMe.png","era":"Sparkle"},{"key":"exist","title":"Exist","src":"sweetville/exist.mp3","artwork":"assets/album3/JExistNEW.png","era":"Sparkle"},{"key":"escape","title":"Escape","src":"sweetville/escape.mp3","artwork":"assets/album3/JEscape.png","era":"Sparkle"},{"key":"pink-petals","title":"Pink Petals","src":"sweetville/pink-petals.mp3","artwork":"assets/album3/JPinkPetalsNEW.png","era":"Sparkle"},{"key":"obsessed-with-me","title":"Obsessed with Me","src":"assets/album4/obsessed-with-me.mp3","artwork":"assets/album4/obsessed-with-me-cover.webp","era":"Siren","number":1},{"key":"kiss-me-like-a-secret","title":"Kiss Me Like A Secret","src":"assets/album4/kiss-me-like-a-secret.mp3","artwork":"assets/album4/kiss-me-like-a-secret-cover.webp","era":"Siren","number":2},{"key":"pretty-little-problem","title":"Pretty Little Problem","src":"assets/album4/pretty-little-problem.mp3","artwork":"assets/album4/pretty-little-problem-cover.webp","era":"Siren","number":3},{"key":"cant-look-away","title":"Can't Look Away","src":"assets/album4/cant-look-away.mp3","artwork":"assets/album4/cant-look-away-cover.webp","era":"Siren","number":4},{"key":"knock-your-boots-off","title":"Knock Your Boots Off","src":"assets/album4/knock-your-boots-off.mp3","artwork":"assets/album4/knock-your-boots-off-cover.webp","era":"Siren","number":5},{"key":"snap-me","title":"Snap Me","src":"assets/album4/snap-me.mp3","artwork":"assets/album4/snap-me-cover.webp","era":"Siren","number":6},{"key":"hold-my-hand-to-heaven","title":"Hold My Hand To Heaven","src":"assets/album4/hold-my-hand-to-heaven.mp3","artwork":"assets/album4/hold-my-hand-to-heaven-cover.webp","era":"Siren","number":7},{"key":"read-my-lips","title":"Read My Lips","src":"assets/album4/read-my-lips.mp3","artwork":"assets/album4/read-my-lips-cover.webp","era":"Siren","number":8},{"key":"viral-spiral","title":"Viral Spiral","src":"assets/album4/viral-spiral.mp3","artwork":"assets/album4/viral-spiral-cover.webp","era":"Siren","number":9},{"key":"hotter-in-person","title":"Hotter in Person","src":"assets/album4/hotter-in-person.mp3","artwork":"assets/album4/hotter-in-person-cover.webp","era":"Siren","number":10},{"key":"show-me-something-real","title":"Show Me Something Real","src":"assets/album4/show-me-something-real.mp3","artwork":"assets/album4/show-me-something-real-cover.webp","era":"Siren","number":11},{"key":"tik-tok","title":"Tick Tock","src":"assets/album5/tik-tok.mp3","artwork":"assets/album5/tick-tock-cover.webp","era":"Surge","number":1},{"key":"doll-face","title":"Doll Face","src":"assets/album5/doll-face.mp3","artwork":"assets/album5/doll-face-cover.webp","era":"Surge","number":2},{"key":"future-ex","title":"Future Ex","src":"assets/album5/future-ex.mp3","artwork":"assets/album5/future-ex-cover.webp","era":"Surge","number":3},{"key":"going-down","title":"Going Down","src":"assets/album5/going-down.mp3","artwork":"assets/album5/going-down-cover.webp","era":"Surge","number":4},{"key":"body-potion","title":"Body Potion","src":"assets/album5/body-potion.mp3","artwork":"assets/album5/body-potion-cover.webp","era":"Surge","number":5},{"key":"untouchable","title":"Untouchable","src":"assets/album5/untouchable.mp3","artwork":"assets/album5/untouchable-cover.webp","era":"Surge","number":6},{"key":"electric-tangerine","title":"Electric Tangerine","src":"assets/album5/electric-tangerine.mp3","artwork":"assets/album5/electric-tangerine-cover.webp","era":"Surge","number":7},{"key":"anxiety","title":"Anxiety","src":"assets/album5/anxiety.mp3","artwork":"assets/album5/assets/album5/anxiety-cover.webp?v=20261115","era":"Surge","number":8},{"key":"spit","title":"Spit","src":"assets/album5/Spit.mp3?v=full-20261114","artwork":"assets/album5/spit-cover.webp","era":"Surge","number":9},{"key":"wild-card","title":"Wild Card","src":"assets/album5/wild-card.mp3","artwork":"assets/album5/wild-card-cover.webp","era":"Surge","number":10},{"key":"overload","title":"Overload","src":"assets/album5/overload.mp3","artwork":"assets/album5/overload-cover.webp","era":"Surge","number":11},{"key":"playlist","title":"Playlist","src":"assets/album5/playlist.mp3","artwork":"assets/album5/playlist-cover.webp","era":"Surge","number":12},{"key":"keep-up-with-me","title":"Keep Up With Me","src":"Keep%20Up%20With%20Me.mp3","artwork":"JKeepUpWithMeFixed.png?v=20261120-arm-fix","era":"Synergy","number":1},{"key":"red-light-go","title":"Red Light Go","src":"Red%20Light%20Go.mp3","artwork":"JRedLightGo.png","era":"Synergy","number":2},{"key":"spotlight","title":"Spotlight","src":"Spotlight.mp3","artwork":"JSpotlight.png","era":"Synergy","number":3},{"key":"turn-around","title":"Turn Around","src":"Turn%20Around.mp3","artwork":"JTurnAround.png","era":"Synergy","number":4},{"key":"whats-your-sign","title":"What's Your Sign?","src":"What%27s%20Your%20Sign_.mp3","artwork":"JWhatsYourSign.png","era":"Synergy","number":5},{"key":"you-saw-me","title":"You Saw Me","src":"You%20Saw%20Me.mp3","artwork":"JYouSawMe.png","era":"Synergy","number":6},{"key":"when-the-sun-comes-back","title":"When the Sun Comes Back","src":"When%20The%20Sun%20Comes%20Back.mp3","artwork":"JWhenTheSunComesBack.png","era":"Synergy","number":7},{"key":"losing-it","title":"Losing It","src":"Losing%20It.mp3","artwork":"JLosingIt.png","era":"Synergy","number":8},{"key":"youre-missing-the-party","title":"You're Missing the Party","src":"YOU%27RE%20MISSING%20THE%20PARTY.mp3","artwork":"JYouremissingtheparty.png","era":"Synergy","number":9},{"key":"christmas-chemistry","title":"Christmas Chemistry","src":"Christmas%20Chemistry.mp3","artwork":"JChristmasChemistryCover.png","era":"Holiday"}]
+const icons='🍭⬇️ 💋🎧 🤭💗 💄✨ 🙋‍♀️💕 🤗💞 🤝🌍 🎲🙌 🎡🎈 ☀️✨ 🍬🎀 🛝🙌 🥛🌀 🌙🪩 💤🌠 🫶🌍 👢😁 🤠🌙 🏎️🚦 💨🔥 🏃👀 🌧️⬇️ 🫵🫶 👋🤗 🖐️✨ 🧲💗 🎭🪶 💓🌀 🌱💫 🚪🦋 🌸🤲 🪞😍 🤫💋 🎀🧩 👀🧲 👢💥 📸⚡ 🤝☁️ 👄💬 📱🌀 🔥🪞 🤲💎 🕰️👏 🎀🪞 👋🔮 ⬇️🌊 🧪🫧 🛡️✨ ⚡🍊 🌬️🤲 🎤💥 🃏🎲 ⚡💥 🎧🔀 🏃👏 🚦🛑 🌟🙌 🔄💃 ♈🔮 👀📸 🌅🤗 🌀🙃 🎉🪩 🎄🧪'.split(' ')
+const dict=Object.fromEntries(`en|Era|Song|Save poster|Copy link|Dance with me!|Show each symbol for four beats, then|What memory|What color|What feeling|What place|comes to mind?|strike a pose|turn slowly|clap twice|step side to side|Free music journal|Copied!
+ph|Panahon|Kanta|I-save ang poster|Kopyahin ang link|Sayaw tayo!|Isayaw ang bawat simbolo sa apat na kumpas, tapos|Anong alaala|Anong kulay|Anong damdamin|Anong lugar|ang naiisip mo?|mag-pose|umikot nang dahan-dahan|pumalakpak nang dalawang beses|humakbang sa magkabilang gilid|Libreng music journal|Nakopya na!
+cn|专辑|歌曲|保存海报|复制链接|和我一起跳舞吧！|每个图案用四拍来演绎，然后|哪段回忆|哪种颜色|哪种心情|哪个地方|浮现在你脑海里？|摆个造型|慢慢转一圈|拍两下手|左右踏步|免费音乐手帐|已复制！
+jp|アルバム|曲|ポスターを保存|リンクをコピー|一緒に踊ろう！|絵文字を一つずつ4拍で表現して、最後に|どんな思い出|どんな色|どんな気持ち|どんな場所|が浮かぶ？|ポーズを決めよう|ゆっくり回ろう|手を2回たたこう|左右にステップしよう|無料の音楽手帳|コピーしました
+kr|앨범|곡|포스터 저장|링크 복사|같이 춤춰요!|그림마다 네 박자씩 춤으로 표현한 뒤|어떤 추억|어떤 색|어떤 감정|어떤 장소|가 떠오르나요?|포즈를 취해요|천천히 돌아요|박수를 두 번 쳐요|좌우로 움직여요|무료 음악 일기|복사 완료
+br|Era|Música|Salvar pôster|Copiar link|Vem dançar comigo!|Dance cada símbolo por quatro tempos e depois|Que lembrança|Que cor|Que emoção|Que lugar|vem à mente?|faça uma pose|gire devagar|bata palmas duas vezes|dê passos para os lados|Diário musical grátis|Copiado!
+id|Era|Lagu|Simpan poster|Salin tautan|Yuk, menari bersama!|Peragakan tiap simbol selama empat ketukan, lalu|Kenangan apa|Warna apa|Perasaan apa|Tempat apa|yang terlintas?|berpose|berputar perlahan|tepuk tangan dua kali|melangkah ke kiri dan kanan|Jurnal musik gratis|Tersalin!
+th|อัลบั้ม|เพลง|บันทึกโปสเตอร์|คัดลอกลิงก์|มาเต้นกันเถอะ!|เต้นตามแต่ละรูปสี่จังหวะ แล้ว|ความทรงจำไหน|สีอะไร|ความรู้สึกไหน|สถานที่ไหน|ที่คุณนึกถึง?|โพสท่า|หมุนช้า ๆ|ปรบมือสองครั้ง|ก้าวไปซ้ายขวา|บันทึกเพลงฟรี|คัดลอกแล้ว
+es|Era|Canción|Guardar póster|Copiar enlace|¡Baila conmigo!|Interpreta cada símbolo en cuatro tiempos y luego|¿Qué recuerdo|¿Qué color|¿Qué emoción|¿Qué lugar|te viene a la mente?|haz una pose|gira despacio|aplaude dos veces|da pasos a los lados|Diario musical gratis|¡Copiado!`.split('\n').map(row=>[row.split('|')[0],row.split('|')]))
+editions.en=['Spotlight','','','WORLD','en']
+tags.en='#DanceChallenge #MusicJournal'
+const colors={Sweet:'#ffbada',Shine:'#dfbbff',Sparkle:'#8ceaff',Siren:'#9cf4d4',Surge:'#ffbf83',Synergy:'#ff959e',Holiday:'#ffe693'}
+const motifs={ph:'☀',cn:'❀',jp:'✿',kr:'✦',br:'☼',id:'❖',th:'❁',es:'♥',en:'✈'}
+const drafts=new Map(),country=$('select'),era=$('#era'),song=$('#song'),note=$('#note')
+let id,t,n,L,w,art,ready,english,accent,url,token,posterMode=false
+for(const name of Object.keys(colors))era.add(new Option(name,name))
+for(const [i,s] of Array.from('♡♫✧✈♪♡✦♫♡✧').entries()){
+ const el=document.createElement('i');el.textContent=s;el.style.top=(10+i*9)+'%';el.style.animationDelay=-i*1.7+'s';$('#sky').append(el)}
+$('#motion').onclick=e=>{let p=document.body.classList.toggle('still');e.currentTarget.textContent=p?'▶ ✦':'Ⅱ ✦';e.currentTarget.setAttribute('aria-pressed',p);e.currentTarget.setAttribute('aria-label',p?'Resume decorations':'Pause decorations')}
+function go(k,key='',en=false){location.hash=[k,key,en?'en':''].join('/').replace(/\/+$/,'')}
+country.onchange=()=>go(country.value)
+era.onchange=()=>go(id,songs.find(s=>s.era===era.value).key,english)
+song.onchange=()=>go(id,song.value,english)
+$('#lang').onclick=()=>go(id,t.key,!english)
+function show(){
+ const [k,key,mode]=location.hash.slice(1).split('/')
+ if(token)drafts.set(token,note.value)
+ id=Object.hasOwn(editions,k)?k:'ph'
+ english=mode==='en'||id==='en'
+ const locale=english?'en':id
+ L=dict[locale]
+ document.documentElement.lang=english?'en':editions[id][4]
+ const featured=songs.find(s=>s.title===editions[id][0])
+ const next=songs.find(s=>s.key===key)||featured
+ const changed=t!==next;t=next;n=songs.indexOf(t)
+ token=id+'/'+t.key;note.value=drafts.get(token)||''
+ url='https://jahntella.com/World/#'+token+(english&&id!=='en'?'/en':'')
+ country.value=id;era.value=t.era;song.replaceChildren(...songs.filter(s=>s.era===t.era).map(s=>new Option(s.title,s.key)));song.value=t.key
+ accent=colors[t.era];document.body.style.setProperty('--accent',accent)
+ $('#lang').hidden=id==='en';$('#lang').textContent=english?languages[id]:'English'
+ $('#eraLabel').textContent=L[1];$('#songLabel').textContent=L[2]
+ $('#poster').textContent=L[3]+' · PNG';$('#link').textContent=L[4]
+ w=words[locale].slice()
+ let question=L[7+n%4]+(['jp','cn'].includes(locale)?'':' ')+L[11]
+ if(locale==='kr')question=question.replace(/(억|색|정) 가/,'$1이').replace('소 가','소가')
+ w[0]=icons[n]+'  →  '+L[5]+'\n'+L[6]+' '+L[12+Math.floor(n/4)%4]
+ w[1]=icons[n]+"  "+question
+ w[3]=L[5]+' '+icons[n]+' ♫ '+t.title+' · Jahntella'
+ if(t===featured&&id!=='en'){
+  if(!english) [w[0],w[1],,w[3]]=words[id]
+  else if(translated[id]) [w[0],w[1],w[3]]=translated[id]
+  else {w[0]=id==='ph'?'Show us the step you practiced when the chorus hits.':'Sway your shoulders and turn your mood into one move.';w[1]=id==='ph'?'What move did you finally master?':'What move fits your mood?'}
+ }
+ $('#track').textContent='♫ '+t.title+' · Jahntella'
+ $('#stamp').textContent='✈  '+editions[id][3]+'   /   '+t.era.toUpperCase()+'   ♡   '+String(n+1).padStart(2,'0')
+ ;['intro','prompt','save','caption','copy'].forEach((k,i)=>$('#'+k).textContent=w[i])
+ $('#caption').textContent+='\n'+url+'\n#Jahntella #Sweeties #'+t.title.replace(/[^a-z0-9]/gi,'')+' '+tags[locale].replace(/^#(Spotlight|BodyPotion) /,'')
+ if(changed){
+ ready=false;$('#status').textContent='';$('#save').disabled=$('#poster').disabled=true
+ player.src='/'+t.src
+ const img=art=new Image()
+ img.onload=()=>{if(img!==art)return;ready=true;$('#save').disabled=$('#poster').disabled=false;draw()}
+ img.onerror=()=>{if(img===art)$('#status').textContent='Cover unavailable · '+t.title}
+ img.src='/'+t.artwork
+ }
+ draw()
+}
 function draw(){
-const [song,,,place]=editions[id],pink=id==='ph'?'#ffbada':'#b0f3ed',ink='#351833'
+const song=t.title,place=editions[id][3],pink=accent,ink='#351833'
 function rect(x,y,b,h,color){g.fillStyle=color;g.fillRect(x,y,b,h)}
 function line(t,x,y,size,font='bold',color=ink,max=910){g.fillStyle=color;g.font=font+' '+size+'px system-ui';g.fillText(t,x,y,max)}
 rect(0,0,1080,1350,'#fff8f2')
+if(posterMode){
+ rect(0,0,1080,1350,ink)
+ rect(52,132,976,976,pink)
+ line('J A H N T E L L A    /    WORLD',58,87,39,'bold',pink,660)
+ line(motifs[id]+' '+place,740,87,40,'bold','white',295)
+ if(ready)cover(66,146,948)
+ line(song,53,1192,68,'bold','white',972)
+ line(L[5],53,1264,44,'bold',pink,968)
+ line(L[16]+'  ·  jahntella.com/World/#'+token,53,1320,32,'normal','white',974)
+ return
+}
+function cover(x,y,b){let scale=b/Math.max(art.width,art.height),W=scale*art.width,H=scale*art.height;g.drawImage(art,x+(b-W)/2,y+(b-H)/2,W,H)}
 for(let y=20;y<1350;y+=32)for(let x=20;x<1080;x+=32)rect(x,y,3,3,'#ecdbe2')
 rect(0,0,1080,110,ink);line('J A H N T E L L A   /   WORLD',62,70,38,'bold',pink);line(place,755,70,36,'bold','white',280)
 g.save();g.translate(65,190);g.rotate(-.061);rect(6,10,466,485,'#e9d7de');rect(0,0,466,485,'white')
-if(ready)g.drawImage(art,14,14,438,438);else line(song,30,250,60,'bold',ink,410)
+if(ready)cover(14,14,438);else line(song,30,250,60,'bold',ink,410)
 rect(128,-20,210,54,pink+'df');g.restore()
-line('✦   01   /   ♫',585,245,44);line(song,580,360,82,'italic bold',ink,443);line('Jahntella',585,425,44,'normal')
+line(motifs[id]+'  '+t.era+'  /  '+(n+1),585,245,44,'bold',ink,425);line(song,580,360,82,'italic bold',ink,443);line('Jahntella',585,425,44,'normal')
 for(let i=0;i<48;i++){let h=14+Math.abs(Math.sin(i*.41)*Math.cos(i*.12))*100;rect(590+i*8,530-h/2,5,h,ink)}
-line('♡',875,680,105,'normal','#d24785')
-rect(60,726,960,112,pink);line(w[6],88,804,62);line(w[1],80,911,43)
+line(icons[n],618,660,77,'normal','#d24785')
+rect(60,726,960,112,pink);line(w[6],88,804,62);line(w[1],80,911,43,'bold',ink,920)
 let rows=['']
 for(const ch of $('#note').value){g.font='normal 40px system-ui';if(ch==='\n'||g.measureText(rows.at(-1)+ch).width>909)rows.push('');if(ch!=='\n')rows[rows.length-1]+=ch}
 for(let i=0;i<4;i++){line(rows[i]||'',81,985+i*70,40,'normal');rect(80,1002+i*70,920,2,'#ceb7c5')}
 $('#note').setCustomValidity(rows.length>4?'4 lines max ♡':'')
-line('jahntella.com/World',80,1300,34);line('#Sweeties   ♡',740,1300,34)}
-art.onerror=()=>{$('#save').disabled=false;draw()}
-art.onload=()=>{ready=true;$('#save').disabled=false;draw()}
-$('#note').oninput=draw
-$('#lang').onclick=()=>show(id,!english)
-$('select').onchange=event=>{location.hash=event.target.value}
-$('#save').onclick=()=>{if(!$('#note').reportValidity())return;const name='Jahntella-'+id+'.png';c.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})}
-$('#copy').onclick=async()=>{const el=$('#caption');try{await navigator.clipboard.writeText(el.innerText);$('#copy').textContent=w[5]}catch{getSelection().selectAllChildren(el)}}
-onhashchange=()=>show(Object.hasOwn(editions,location.hash.slice(1))?location.hash.slice(1):'ph')
-onhashchange()
+line('jahntella.com/World/#'+token,80,1300,30,'bold',ink,625);line('#Sweeties   ♡',740,1300,34)}
+
+note.oninput=draw
+function save(promo){
+ if(!ready||(!promo&&!note.reportValidity()))return
+ const name='Jahntella-'+id+'-'+t.key+(english?'-en':'')+(promo?'-poster':'-journal')+'.png'
+ posterMode=promo;draw()
+ c.toBlob(blob=>{if(!blob){$('#status').textContent='PNG unavailable';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)})
+ posterMode=false;draw()
+}
+$('#save').onclick=()=>save(false)
+$('#poster').onclick=()=>save(true)
+for(const k of ['copy','link'])$('#'+k).onclick=async e=>{const b=e.currentTarget,v=k==='link'?url:$('#caption').innerText;try{await navigator.clipboard.writeText(v);b.textContent=L[17]}catch{window.prompt(L[4],v)}}
+onhashchange=show
+show()
 </script></html>
