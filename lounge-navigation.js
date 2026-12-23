@@ -28,12 +28,26 @@
     };
     const eraList=dropdown('Six Eras',jumps);
     nav.querySelector('a[href="#sweetEraAlbum"]').replaceWith(eraList);
-    const more=dropdown('More','<a href="#home">Home</a><a href="#musicMenu">Song Menu</a><a href="/creators/">Creator HQ</a>');
+    const explore=dropdown('Explore','');
+    nav.append(explore);
+    for(const href of ['/World/','#sweetieSongBattles','#mySweetieSpace','#gallery','#sweetiesSpotlight','/creators/']){
+      const item=nav.querySelector(':scope > a[href="'+href+'"]');
+      if(item)explore.lastElementChild.append(item);
+    }
+    explore.lastElementChild.insertAdjacentHTML('beforeend','<a href="/creators/">Creator HQ</a>');
+    const more=dropdown('More','<a href="#home">Home</a><a href="#musicMenu">Song Menu</a>');
     nav.append(more);
     for(const el of nav.querySelectorAll(':scope > a:is([href="#gallery"],[href="#sweetiesSpotlight"],[href="#connect"],.nav-feature),:scope > #jahntellaAppOpen')){
       more.lastElementChild.append(el);
     }
     if(gift)more.lastElementChild.insertAdjacentHTML('beforeend','<a href="#christmasChemistryGift">Christmas Chemistry</a>');
+    const playlists=byId('sweetiePlaylistsMenu');
+    nav.addEventListener('toggle',e=>{
+      if(e.target.open && e.target.parentElement===nav){
+        if(e.target===playlists)nav.querySelectorAll('.jn-dropdown').forEach(d=>d.open=false);
+        else if(playlists)playlists.open=false;
+      }
+    },true);
     const close=()=>nav.querySelectorAll('.jn-dropdown').forEach(d=>d.open=false);
     document.addEventListener('click',e=>{if(!e.target.closest('.jn-dropdown summary'))close()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
