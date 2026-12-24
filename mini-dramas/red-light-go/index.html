@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MX2BG488"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Light Go | Jahntella</title>
+<meta name="description" content="Miami, summer 1986. A red light, a stolen glance and a mixtape that lasts until sunrise. Ride along with Jahntella in the full Red Light Go lyric film.">
+<link rel="canonical" href="https://jahntella.com/mini-dramas/red-light-go/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Red Light Go | Jahntella">
+<meta property="og:description" content="Miami, summer 1986. A red light, a stolen glance and a mixtape that lasts until sunrise. Ride along with Jahntella in the full Red Light Go lyric film.">
+<meta property="og:url" content="https://jahntella.com/mini-dramas/red-light-go/">
+<meta property="og:image" content="https://jahntella.com/mini-dramas/media/red-light-go.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/mini-dramas/cinema.css">
+<script src="/mini-dramas/cinema.js" defer></script>
+<style>.single{max-width:1000px;margin:auto}.single video{aspect-ratio:16/9}.intro{text-align:center}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">JAHNTELLA ♡</a><nav aria-label="Main navigation"><a href="/mini-dramas/">Mini Dramas</a><a href="/#sweetieLounge">Music Lounge</a></nav></header>
+<main><header class="intro"><p><a href="/mini-dramas/">← All mini dramas</a></p><h1>Red Light Go</h1></header><div class="single"><article class="film">
+<video id="movie" controls playsinline preload="none" poster="/mini-dramas/media/red-light-go.jpg" aria-label="Red Light Go" hidden style="display:none"></video>
+<button id="screen" type="button" style="display:block;width:100%;padding:0;border:0;background:#100918;color:white;cursor:pointer;font:inherit"><img src="/mini-dramas/media/red-light-go.jpg" width="1280" height="720" style="display:block;width:100%;height:auto" alt="Play Red Light Go, full film"><span role="status"></span></button>
+<script>
+const screenButton=document.querySelector('#screen'), moviePlayer=document.querySelector('#movie'), progress=screenButton.querySelector('span');
+screenButton.onclick=async()=>{
+ screenButton.disabled=true;
+ progress.textContent='Loading film…';
+ try {
+  let count=0;
+  const parts=await Promise.all(['aa','ab','ac'].map(async key=>{
+   const r=await fetch('/mini-dramas/media/red-light-go-'+key+'.bin');
+   if(!r.ok) throw Error();
+   const data=await r.arrayBuffer();
+   progress.textContent='Loading film… '+(++count)+' of 3';
+   return data;
+  }));
+  const file=new Blob(parts,{type:'video/mp4'});
+  if(file.size!==19841368) throw Error();
+  moviePlayer.src=URL.createObjectURL(file);
+  moviePlayer.hidden=false;
+  moviePlayer.style.display='block';
+  screenButton.style.display='none';
+  moviePlayer.play().catch(()=>{moviePlayer.controls=true});
+ }catch(e){screenButton.disabled=false; progress.textContent='Film could not load. Tap to retry.'}
+};
+</script>
+<div class="copy"><p class="era">Synergy Era · 5:07</p><p>Miami, summer 1986. A red light, a stolen glance and a mixtape that lasts until sunrise. Ride along with Jahntella in the full Red Light Go lyric film.</p>
+<div class="actions"><button type="button" data-share="red-light-go" data-title="Red Light Go">Share film</button></div>
+<p role="status" class="share-status"></p></div></article></div></main>
+<footer>Sweetville Productions · Progressing is a Blessing</footer>
+</body>
+</html>
