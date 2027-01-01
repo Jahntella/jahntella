@@ -49,6 +49,33 @@ const colors={Sweet:'#ffbada',Shine:'#dfbbff',Sparkle:'#8ceaff',Siren:'#9cf4d4',
 const motifs={ph:'☀',cn:'❀',jp:'✿',kr:'✦',br:'☼',id:'❖',th:'❁',es:'♥',en:'✈'}
 const drafts=new Map(),country=$('select'),era=$('#era'),song=$('#song'),note=$('#note')
 let id,t,n,L,w,art,ready,english,accent,url,token,posterMode=false
+const regions = {
+ mf:['Saint-Martin · Saint Martin','fr','fr-MF','SAINT-MARTIN','Made of Light','☀','#SaintMartin','Sur le refrain, ouvre les bras comme pour accueillir le soleil.','Qui illumine ta journée ?','Open your arms to the sun as the chorus starts.','Who lights up your day?'],
+ fr:['France','fr','fr-FR','FRANCE','You Saw Me','✧','#France','Au refrain, regarde la caméra et dédie ce sourire à quelqu’un.','Qui a su voir qui tu es vraiment ?','Look into the camera and dedicate a smile to someone in the chorus.','Who saw the real you?'],
+ de:['Deutschland · Germany','de','de-DE','DEUTSCHLAND','Sweet Dreams','☾','#Deutschland','Schließ kurz die Augen und lass dich vom Refrain in deinen Traum entführen.','Wo beginnt dein Traum?','Close your eyes and let the chorus take you into a dream.','Where does your dream begin?'],
+ it:['Italia · Italy','it','it-IT','ITALIA','Read My Lips','♡','#Italia','Canta il ritornello senza voce e lascia che gli altri leggano le tue labbra.','Quale parola vorresti sentire?','Silently sing the chorus and let your friends read your lips.','Which word would you love to hear?'],
+ mx:['México · Mexico','es','es-MX','MÉXICO','Midnight Rodeo','★','#México','Invita a alguien a bailar y den una vuelta al llegar el coro.','¿Con quién bailarías hasta la medianoche?','Invite someone to dance and take a turn together at the chorus.','Who would you dance with until midnight?'],
+ pr:['Puerto Rico','es','es-PR','PUERTO RICO','We Come Together','♫','#PuertoRico','Inventa un paso para el coro y deja que otra persona añada el suyo.','¿Quién siempre te saca a bailar?','Make up a step for the chorus and let a friend add the next one.','Who always gets you dancing?']
+}
+const extraLanguages={
+ fr:['Français','Enregistrer le journal','Copier la légende','Mon journal de danse','Ère|Chanson|Enregistrer l’affiche|Copier le lien|Danse avec moi !|Mime chaque symbole sur quatre temps, puis|Quel souvenir|Quelle couleur|Quelle émotion|Quel lieu|te vient à l’esprit ?|prends la pose|tourne lentement|frappe deux fois dans tes mains|fais un pas de chaque côté|Journal musical gratuit|Copié !'],
+ de:['Deutsch','Tagebuch speichern','Text kopieren','Mein Tanztagebuch','Ära|Song|Poster speichern|Link kopieren|Tanz mit mir!|Zeige jedes Symbol vier Schläge lang, dann|Welche Erinnerung|Welche Farbe|Welches Gefühl|Welcher Ort|kommt dir in den Sinn?|wirf dich in Pose|dreh dich langsam|klatsch zweimal|mach einen Schritt zu jeder Seite|Kostenloses Musiktagebuch|Kopiert!'],
+ it:['Italiano','Salva il diario','Copia la didascalia','Il mio diario di danza','Era|Canzone|Salva il poster|Copia il link|Balla con me!|Interpreta ogni simbolo per quattro battiti, poi|Quale ricordo|Quale colore|Quale emozione|Quale luogo|ti viene in mente?|mettiti in posa|gira lentamente|batti le mani due volte|fai un passo per lato|Diario musicale gratuito|Copiato!']
+}
+for(const [code,[label,lang,locale,place,title,icon,tag,intro,prompt,enIntro,enPrompt]] of Object.entries(regions)){
+ const track=songs.find(s=>s.title===title)
+ editions[code]=[title,'/'+track.src,'/'+track.artwork,place,locale]
+ motifs[code]=icon
+ tags[code]=tag+' #DanceChallenge'
+ const ui=extraLanguages[lang]
+ languages[code]=ui?ui[0]:languages.es
+ dict[code]=ui?[code,...ui[4].split('|')]:dict.es
+ words[code]=ui?[intro,prompt,ui[1]+' ♡ PNG','',ui[2],dict[code][17],ui[3]]:words.es.slice()
+ const credit=' ♫ '+title+' · Jahntella'
+ Object.assign(words[code],{0:intro,1:prompt,3:prompt+credit})
+ translated[code]=[enIntro,enPrompt,enPrompt+credit]
+ country.add(new Option(label,code),country.querySelector('[value=en]'))
+}
 for(const name of Object.keys(colors))era.add(new Option(name,name))
 for(const [i,s] of Array.from('♡♫✧✈♪♡✦♫♡✧').entries()){
  const el=document.createElement('i');el.textContent=s;el.style.top=(10+i*9)+'%';el.style.animationDelay=-i*1.7+'s';$('#sky').append(el)}
@@ -90,11 +117,12 @@ function show(){
  $('#track').textContent='♫ '+t.title+' · Jahntella'
  $('#stamp').textContent='✈  '+editions[id][3]+'   /   '+t.era.toUpperCase()+'   ♡   '+String(n+1).padStart(2,'0')
  ;['intro','prompt','save','caption','copy'].forEach((k,i)=>$('#'+k).textContent=w[i])
- $('#caption').textContent+='\n'+url+'\n#Jahntella #Sweeties #'+t.title.replace(/[^a-z0-9]/gi,'')+' '+tags[locale].replace(/^#(Spotlight|BodyPotion) /,'')
+ if(regions[id]) $('#caption').textContent=w[3]+'\n'+url+'\n'+tags[id]+' #MusicDiscovery #PopMusic #MusicJournal'
+ else $('#caption').textContent+='\n'+url+'\n#Jahntella #Sweeties #'+t.title.replace(/[^a-z0-9]/gi,'')+' '+(regions[id]?tags[id]:tags[locale]).replace(/^#(Spotlight|BodyPotion) /,'')
  if(changed){
  ready=false;$('#status').textContent='';$('#save').disabled=$('#poster').disabled=true
  player.src='/'+t.src
- const img=art=new Image()
+ const img=art=new Image();img.crossOrigin='anonymous'
  img.onload=()=>{if(img!==art)return;ready=true;$('#save').disabled=$('#poster').disabled=false;draw()}
  img.onerror=()=>{if(img===art)$('#status').textContent='Cover unavailable · '+t.title}
  img.src='/'+t.artwork
