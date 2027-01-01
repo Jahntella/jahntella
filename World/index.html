@@ -50,6 +50,8 @@ const motifs={ph:'☀',cn:'❀',jp:'✿',kr:'✦',br:'☼',id:'❖',th:'❁',es:
 const drafts=new Map(),country=$('select'),era=$('#era'),song=$('#song'),note=$('#note')
 let id,t,n,L,w,art,ready,english,accent,url,token,posterMode=false
 const regions = {
+ pl:['Polska · Poland','pl','pl-PL','POLSKA','You and Me','♡','#Polska','Polsko, dziękuję za każde odtworzenie! Włącz „You and Me” i pomyśl o kimś, z kim chcesz dzielić ten rok.','Komu dedykujesz ten refren?','Poland, thank you for every play! Put on You and Me and think of someone you want to share this year with.','Who would you dedicate this chorus to?'],
+ in:['भारत · India','hi','hi-IN','भारत','Keep Up With Me','✦','#India','नमस्ते, इंडिया! कोरस शुरू होते ही अपना पसंदीदा डांस स्टेप दिखाओ और किसी दोस्त को भी साथ बुलाओ।','तुम्हारे साथ कौन थिरकेगा?','Namaste, India! Show me your favorite move when the chorus starts and invite a friend to join in.','Who’s dancing with you?'],
  mf:['Saint-Martin · Saint Martin','fr','fr-MF','SAINT-MARTIN','Made of Light','☀','#SaintMartin','Sur le refrain, ouvre les bras comme pour accueillir le soleil.','Qui illumine ta journée ?','Open your arms to the sun as the chorus starts.','Who lights up your day?'],
  fr:['France','fr','fr-FR','FRANCE','You Saw Me','✧','#France','Au refrain, regarde la caméra et dédie ce sourire à quelqu’un.','Qui a su voir qui tu es vraiment ?','Look into the camera and dedicate a smile to someone in the chorus.','Who saw the real you?'],
  de:['Deutschland · Germany','de','de-DE','DEUTSCHLAND','Sweet Dreams','☾','#Deutschland','Schließ kurz die Augen und lass dich vom Refrain in deinen Traum entführen.','Wo beginnt dein Traum?','Close your eyes and let the chorus take you into a dream.','Where does your dream begin?'],
@@ -58,6 +60,8 @@ const regions = {
  pr:['Puerto Rico','es','es-PR','PUERTO RICO','We Come Together','♫','#PuertoRico','Inventa un paso para el coro y deja que otra persona añada el suyo.','¿Quién siempre te saca a bailar?','Make up a step for the chorus and let a friend add the next one.','Who always gets you dancing?']
 }
 const extraLanguages={
+ pl:['Polski','Zapisz dziennik','Kopiuj opis','Mój dziennik tańca','Era|Utwór|Zapisz plakat|Kopiuj link|Zatańcz ze mną!|Pokazuj każdy symbol przez cztery uderzenia, a potem|Jakie wspomnienie|Jaki kolor|Jakie uczucie|Jakie miejsce|przychodzi Ci na myśl?|przybierz pozę|obróć się powoli|klaśnij dwa razy|zrób krok w lewo i w prawo|Darmowy dziennik muzyczny|Skopiowano!'],
+ hi:['हिन्दी','डायरी सेव करें','कैप्शन कॉपी करें','मेरी डांस डायरी','दौर|गाना|पोस्टर सेव करें|लिंक कॉपी करें|मेरे साथ नाचो!|हर इमोजी को चार बीट तक डांस में दिखाओ, फिर|कौन सी याद|कौन सा रंग|कौन सा एहसास|कौन सी जगह|मन में आती है?|एक पोज़ दो|धीरे से घूमो|दो बार ताली बजाओ|दोनों तरफ़ एक-एक कदम बढ़ाओ|मुफ़्त संगीत डायरी|कॉपी हो गया!'],
  fr:['Français','Enregistrer le journal','Copier la légende','Mon journal de danse','Ère|Chanson|Enregistrer l’affiche|Copier le lien|Danse avec moi !|Mime chaque symbole sur quatre temps, puis|Quel souvenir|Quelle couleur|Quelle émotion|Quel lieu|te vient à l’esprit ?|prends la pose|tourne lentement|frappe deux fois dans tes mains|fais un pas de chaque côté|Journal musical gratuit|Copié !'],
  de:['Deutsch','Tagebuch speichern','Text kopieren','Mein Tanztagebuch','Ära|Song|Poster speichern|Link kopieren|Tanz mit mir!|Zeige jedes Symbol vier Schläge lang, dann|Welche Erinnerung|Welche Farbe|Welches Gefühl|Welcher Ort|kommt dir in den Sinn?|wirf dich in Pose|dreh dich langsam|klatsch zweimal|mach einen Schritt zu jeder Seite|Kostenloses Musiktagebuch|Kopiert!'],
  it:['Italiano','Salva il diario','Copia la didascalia','Il mio diario di danza','Era|Canzone|Salva il poster|Copia il link|Balla con me!|Interpreta ogni simbolo per quattro battiti, poi|Quale ricordo|Quale colore|Quale emozione|Quale luogo|ti viene in mente?|mettiti in posa|gira lentamente|batti le mani due volte|fai un passo per lato|Diario musicale gratuito|Copiato!']
@@ -74,7 +78,7 @@ for(const [code,[label,lang,locale,place,title,icon,tag,intro,prompt,enIntro,enP
  const credit=' ♫ '+title+' · Jahntella'
  Object.assign(words[code],{0:intro,1:prompt,3:prompt+credit})
  translated[code]=[enIntro,enPrompt,enPrompt+credit]
- country.add(new Option(label,code),country.querySelector('[value=en]'))
+ country.add(new Option(label,code),country.querySelector(['pl','in'].includes(code)?'[value=cn]':'[value=en]'))
 }
 for(const name of Object.keys(colors))era.add(new Option(name,name))
 for(const [i,s] of Array.from('♡♫✧✈♪♡✦♫♡✧').entries()){
@@ -105,6 +109,7 @@ function show(){
  $('#poster').textContent=L[3]+' · PNG';$('#link').textContent=L[4]
  w=words[locale].slice()
  let question=L[7+n%4]+(['jp','cn'].includes(locale)?'':' ')+L[11]
+ if(locale==='in'&&[1,2].includes(n%4))question=question.replace('आती','आता')
  if(locale==='kr')question=question.replace(/(억|색|정) 가/,'$1이').replace('소 가','소가')
  w[0]=icons[n]+'  →  '+L[5]+'\n'+L[6]+' '+L[12+Math.floor(n/4)%4]
  w[1]=icons[n]+"  "+question
